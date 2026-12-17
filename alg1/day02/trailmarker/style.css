@@ -66,3 +66,10 @@ table.grid input{width:24px;height:24px;accent-color:var(--blue)}
 .l0{background:#fde6cf;border:1px solid var(--org)}.l1{background:#dfe6f6;border:1px solid var(--blue)}.l2{background:#dcebd9;border:1px solid var(--sage)}
 .big{font-family:Fredoka,Arial,sans-serif;font-size:44px;font-weight:700}
 @media (max-width:600px){.boxes{grid-template-columns:1fr}.card{padding:16px}body{font-size:17px}}
+
+/* Stacked fractions (Dillo Climb rule: never slash fractions) */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;margin:0 .08em}
+.fr>span{display:block;padding:0 .12em}
+.fr>span:first-child{border-bottom:.07em solid currentColor}
+sup.sf{font-size:70%;vertical-align:baseline;line-height:1}
+sup.sf .fr{vertical-align:1.5em;margin:0 0 0 .04em}
