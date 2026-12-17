@@ -1,0 +1,35 @@
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 12 (Bundle 10 / Trail marker 10) · 5 items, 5 TEI types.
+   Theme: linear vs. exponential, which model fits and when they cross. Original items (c) Dillo Climb. */
+var EXT_CFG = { marker:"TM10", day:12, pass:4,
+  en:"Exponential functions and sequences: decide whether a linear or exponential model fits, and find when one passes the other.",
+  es:"Funciones exponenciales y sucesiones: decide si un modelo lineal o exponencial es el adecuado y encuentra cuándo uno supera al otro." };
+var BC_ITEMS = [
+ { n:1, tm:10, teks:"A.9C", type:"grid",
+   en:{ q:"Is each situation best modeled by a linear function or an exponential function? Choose one answer in each row.", cols:["Linear","Exponential"],
+        rows:["y-values 2, 5, 8, 11 for x = 0, 1, 2, 3","y-values 3, 6, 12, 24 for x = 0, 1, 2, 3","Savings grow by $50 each month","A car loses 10% of its value each year"] },
+   es:{ q:"¿Cada situación se representa mejor con una función lineal o con una función exponencial? Elige una respuesta en cada fila.", cols:["Lineal","Exponencial"],
+        rows:["valores de y 2, 5, 8, 11 para x = 0, 1, 2, 3","valores de y 3, 6, 12, 24 para x = 0, 1, 2, 3","Los ahorros aumentan $50 cada mes","Un carro pierde 10% de su valor cada año"] },
+   rows:["lin table","exp table","$50","10%"], cols:["Linear","Exponential"], answer:[0,1,0,1] },
+ { n:2, tm:10, teks:"A.9C", type:"text",
+   en:{ q:"Plan A pays A(w) = 100 + 20w dollars after w weeks. Plan B pays B(w) = 5(2)<sup>w</sup> dollars. After how many whole weeks does Plan B first pay MORE than Plan A? Type the number only." },
+   es:{ q:"El plan A paga A(w) = 100 + 20w dólares después de w semanas. El plan B paga B(w) = 5(2)<sup>w</sup> dólares. ¿Después de cuántas semanas completas el plan B paga MÁS que el plan A por primera vez? Escribe solo el número." },
+   answer:6 },
+ { n:3, tm:10, teks:"A.9D", type:"multi",
+   en:{ q:"Compare f(x) = 50(0.9)<sup>x</sup> and g(x) = 50 − 4x for x ≥ 0. Select ALL the true statements.",
+        opts:["Both functions start at 50 when x = 0.","g(x) reaches 0 when x = 12.5.","f(x) never reaches 0.","f(x) decreases by the same amount each step.","g(x) decreases by 10% each step."] },
+   es:{ q:"Compara f(x) = 50(0.9)<sup>x</sup> y g(x) = 50 − 4x para x ≥ 0. Selecciona TODAS las afirmaciones verdaderas.",
+        opts:["Las dos funciones empiezan en 50 cuando x = 0.","g(x) llega a 0 cuando x = 12.5.","f(x) nunca llega a 0.","f(x) disminuye la misma cantidad en cada paso.","g(x) disminuye 10% en cada paso."] },
+   answer:[0,1,2] },
+ { n:4, tm:10, teks:"A.12C", type:"multipart",
+   en:{ q:"A sequence is defined by a<sub>1</sub> = 4 and a<sub>n</sub> = 3 · a<sub>n − 1</sub>.",
+        a:"Part A: What kind of sequence is it?", b:"Part B: What is a<sub>5</sub>? Type the number only.", opts:["Arithmetic","Geometric","Neither"] },
+   es:{ q:"Una sucesión está definida por a<sub>1</sub> = 4 y a<sub>n</sub> = 3 · a<sub>n − 1</sub>.",
+        a:"Parte A: ¿Qué tipo de sucesión es?", b:"Parte B: ¿Cuánto vale a<sub>5</sub>? Escribe solo el número.", opts:["Aritmética","Geométrica","Ninguna"] },
+   opts:["Arithmetic","Geometric","Neither"], answer:{a:1,b:324} },
+ { n:5, tm:10, teks:"A.9B", type:"inline",
+   en:{ q:"A town has 2,000 people, and the population grows by 8% each year. Choose from each drop-down menu.",
+        parts:["P(t) = ",{opts:["2,000","160","2,160"]}," · (",{opts:["1.08","0.08","8"]},")<sup>t</sup>. After 10 years, the population is about ",{opts:["4,318","3,600","21,589"]}," people."] },
+   es:{ q:"Un pueblo tiene 2,000 habitantes y la población crece 8% cada año. Elige de cada menú desplegable.",
+        parts:["P(t) = ",{opts:["2,000","160","2,160"]}," · (",{opts:["1.08","0.08","8"]},")<sup>t</sup>. Después de 10 años, la población es de unas ",{opts:["4,318","3,600","21,589"]}," personas."] },
+   answer:[0,0,0], byIndex:true }
+];
