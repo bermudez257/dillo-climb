@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dillo Climb · Algebra I · Reteach sandboxes</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="sandbox.css">
+</head><body><div id="app"></div>
+<script>
+(function(){
+var C=[{"tm": 1, "day": 2, "en": "Power Pass", "es": "Paso de las Potencias", "ten": "Exponents, radicals and polynomials", "tes": "Exponentes, radicales y polinomios"}, {"tm": 2, "day": 3, "en": "Factor Canyon", "es": "Cañón de los Factores", "ten": "Factoring and literal equations", "tes": "Factorización y ecuaciones literales"}, {"tm": 3, "day": 4, "en": "Slope Pass", "es": "Paso de la Pendiente", "ten": "Functions, slope and rate of change", "tes": "Funciones, pendiente y razón de cambio"}, {"tm": 4, "day": 5, "en": "Boundary Bluff", "es": "Risco de la Frontera", "ten": "Graphing lines and inequalities", "tes": "Graficar rectas y desigualdades"}, {"tm": 5, "day": 6, "en": "Equation Mesa", "es": "Mesa de las Ecuaciones", "ten": "Writing linear equations; domain and range", "tes": "Escribir ecuaciones lineales; dominio y rango"}, {"tm": 6, "day": 8, "en": "Balance Rock", "es": "Roca del Equilibrio", "ten": "Solving linear equations and inequalities", "tes": "Resolver ecuaciones y desigualdades lineales"}, {"tm": 7, "day": 9, "en": "Trail Junction", "es": "Cruce del Sendero", "ten": "Systems of linear equations", "tes": "Sistemas de ecuaciones lineales"}, {"tm": 8, "day": 10, "en": "Parabola Arch", "es": "Arco de la Parábola", "ten": "Quadratic graphs and transformations", "tes": "Gráficas cuadráticas y transformaciones"}, {"tm": 9, "day": 11, "en": "Root Rapids", "es": "Rápidos de las Raíces", "ten": "Solving quadratic equations", "tes": "Resolver ecuaciones cuadráticas"}, {"tm": 10, "day": 12, "en": "Growth Gulch", "es": "Barranco del Crecimiento", "ten": "Exponential functions and sequences", "tes": "Funciones exponenciales y sucesiones"}, {"tm": 11, "day": 13, "en": "Data Lookout", "es": "Mirador de los Datos", "ten": "Data and modeling with technology", "tes": "Datos y modelos con tecnología"}];
+var L='en'; try{ L=localStorage.getItem('dillo-lang')||'en'; }catch(e){}
+function draw(){
+  var es=L==='es';
+  document.documentElement.lang=L;
+  var h='<header class="top"><div class="brand"><img src="img/logo.png" alt="" height="44"><div><div class="bt">Dillo Climb</div><div class="bs">'+(es?'Álgebra I · Práctica guiada (sandbox)':'Algebra I · Reteach sandboxes')+'</div></div></div>'+
+   '<div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+!es+'">English</button> <button data-l="es" aria-pressed="'+es+'">Español</button></div></header><main>'+
+   '<section class="card hero"><img src="img/cumbre-climbing.png" alt=""><div><h1>'+(es?'Prácticas guiadas':'Reteach sandboxes')+'</h1><p>'+(es?'Escoge la Marca del sendero que quieres practicar. Cada práctica tiene un modelo para explorar, un ejemplo resuelto, problemas con pistas y una prueba de preparación.':'Pick the Trail marker you want to practice. Each sandbox has a model to explore, a worked example, problems with hints and a ready check.')+'</p>'+
+   '<div class="note">'+(es?'Solo práctica. No hay puntos y no se envía nada a tu maestro.':'Practice only. No points, and nothing is sent to your teacher.')+'</div></div></section><div class="hub">'+
+   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero ':'Trail marker ')+c.tm+' · '+(es?'Día ':'Day ')+c.day+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
+   '</div><div class="foot">'+(es?'Dillo Climb · Álgebra I · ejercicios originales':'Dillo Climb · Algebra I · original practice items')+'</div></main>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try{localStorage.setItem('dillo-lang',L);}catch(e){} draw(); }; });
+}
+draw();
+})();
+</script></body></html>
