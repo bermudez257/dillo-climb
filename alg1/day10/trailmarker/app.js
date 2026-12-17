@@ -1,0 +1,454 @@
+/* Dillo Climb · Trail marker runner (adapted from the Base Camp runner). No accounts: the student types the ID their teacher gave them.
+   Class link: index.html?s=<teacher's Apps Script web app URL>&t=<optional class label>
+   Without ?s= the page runs in practice mode and the student can only download a results file. */
+(function () {
+  var P = new URLSearchParams(location.search);
+  var SERVER = P.get('s') || '';
+  var CLASS = P.get('t') || '';
+  var FORM = 'tm', MARKER = 'TM8', DAY = 10, N = BC_ITEMS.length;
+  var TM_NAMES = {
+    en: ["Exponents, radicals and polynomials","Factoring and literal equations","Functions, slope and rate of change","Graphing lines and inequalities","Writing linear equations; domain and range","Solving equations and inequalities","Systems of equations","Quadratic graphs and transformations","Solving and writing quadratics","Exponential functions and sequences","Data and modeling"],
+    es: ["Exponentes, radicales y polinomios","Factorización y ecuaciones literales","Funciones, pendiente y razón de cambio","Graficar rectas y desigualdades","Escribir ecuaciones lineales; dominio y rango","Resolver ecuaciones y desigualdades","Sistemas de ecuaciones","Gráficas cuadráticas y transformaciones","Resolver y escribir ecuaciones cuadráticas","Funciones exponenciales y sucesiones","Datos y modelos"]
+  };
+  var T = {
+    en: { sub: "Algebra I · Day 10 · Trail marker 8", welcome: "Trail marker 8", intro: "Quadratic graphs and transformations. Answer all 4 questions. You will see your score right away. Copy it onto your goal sheet in the Trail marker 8 row.",
+      idl: "Type the student ID your teacher gave you", start: "Start Trail marker 8", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
+      idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take Base Camp and download your results file at the end.",
+      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will still see your score, and you can download a results file for your teacher.",
+      resume: "Welcome back! Your answers so far were saved on this device.", you: "Student ID", q: "Question", of: "of", tm: "Trail marker",
+      back: "Back", next: "Next", review: "Review and submit", reset: "Clear", type: "Your answer", how: "How it works: ",
+      rvh: "Ready to submit?", rvall: "You answered all 4 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit Trail marker 8", keep: "Keep working",
+      sending: "Sending your results to your teacher…", sent: "Your teacher has your results.", sendfail: "Your results did not reach your teacher. Download your results file and give it to your teacher.",
+      download: "Download my results file", resh: "Your trail map", overall: "Trail marker 8 score", levels: ["Not yet","On the trail","Mastered"], marker: "Trail marker", lvl: "Level",
+      resnote: "Write this score in the Score box of the Trail marker 8 row on your goal sheet. Did you beat your Base camp level? Then you earned growth points!", done: "You're done!",
+      solid: "Solid line", dashed: "Dashed line", shade: "Click a side of the line to shade it.", plot: "Click the grid to plot a point. Click a point again to remove it.",
+      open: "Open point", closed: "Closed point", left: "Ray to the left", rgt: "Ray to the right", place: "Click the number line to place your point.", pool: "Tiles", partA: "Part A", partB: "Part B", choose: "Choose…", right: "Correct", again: "Look again", pts: "Climb points so far:", pts2: "(5 for finishing + 2 per correct). Your teacher's Sheet adds your growth and mastery points." },
+    es: { sub: "Álgebra I · Día 10 · Marca del sendero 8", welcome: "Marca del sendero 8", intro: "Gráficas cuadráticas y transformaciones. Contesta las 4 preguntas. Verás tu puntaje enseguida. Cópialo en tu hoja de metas, en la fila de la Marca del sendero 8.",
+      idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Marca del sendero 8", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
+      idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer el Campamento base y descargar tu archivo de resultados al final.",
+      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Igual verás tu puntaje y podrás descargar un archivo de resultados para tu maestro(a).",
+      resume: "¡Bienvenido de nuevo! Tus respuestas se guardaron en este dispositivo.", you: "Número de estudiante", q: "Pregunta", of: "de", tm: "Marca del sendero",
+      back: "Atrás", next: "Siguiente", review: "Revisar y entregar", reset: "Borrar", type: "Tu respuesta", how: "Cómo funciona: ",
+      rvh: "¿Listo para entregar?", rvall: "Contestaste las 4 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar la Marca del sendero 8", keep: "Seguir trabajando",
+      sending: "Enviando tus resultados a tu maestro(a)…", sent: "Tu maestro(a) ya tiene tus resultados.", sendfail: "Tus resultados no llegaron a tu maestro(a). Descarga tu archivo de resultados y dáselo a tu maestro(a).",
+      download: "Descargar mi archivo de resultados", resh: "Tu mapa del sendero", overall: "Puntaje de la Marca del sendero 8", levels: ["Todavía no","En el sendero","Dominado"], marker: "Marca del sendero", lvl: "Nivel",
+      resnote: "Escribe este puntaje en la casilla de Puntaje de la fila Marca del sendero 8 en tu hoja de metas. ¿Superaste tu nivel del Campamento base? ¡Ganaste puntos de crecimiento!", done: "¡Terminaste!",
+      solid: "Línea continua", dashed: "Línea punteada", shade: "Haz clic en un lado de la recta para sombrearlo.", plot: "Haz clic en la cuadrícula para marcar un punto. Haz clic otra vez en un punto para quitarlo.",
+      open: "Punto abierto", closed: "Punto cerrado", left: "Rayo a la izquierda", rgt: "Rayo a la derecha", place: "Haz clic en la recta numérica para colocar tu punto.", pool: "Fichas", partA: "Parte A", partB: "Parte B", choose: "Elige…", right: "Correcta", again: "Revisa otra vez", pts: "Puntos de escalada hasta ahora:", pts2: "(5 por terminar + 2 por cada correcta). La hoja de tu maestro(a) suma tus puntos de crecimiento y dominio." }
+  };
+  var TYPES = {
+    en: { dd_sort:["Drag and drop","Some boxes take several tiles. Drag a tile (or tap it, then tap a box). Drag it back to change your answer."], dd_slots:["Drag and drop","Some tiles are extras. Drag a tile into each box (or tap the tile, then the box). Tap a placed tile to send it back."],
+      inline:["Inline choice","Fill every blank, then reread the whole sentence."], multi:["Multiselect","“Select ALL” never says how many. Judge each choice on its own."],
+      multipart:["Multipart","Answer both parts. Part B usually builds on Part A."], text:["Text entry","Type a number only, no units. Use - for negatives and / for fractions."],
+      grid:["Match table grid","Choose one answer in each row. A column can be used more than once or not at all."], graph_line:["Graphing","Plot two points exactly on the line. Check each one in the equation."],
+      graph_ineq:["Graphing","Pick solid or dashed first, plot two points, then shade. Check the shading with a test point like (0, 0)."], numline:["Number line","Choose open or closed first, then place the point, then the direction."],
+      hotspot:["Hot spot","Count how many you need to select. Click again to unselect."], mc:["Multiple choice","Read every choice before you pick one."] },
+    es: { dd_sort:["Arrastrar y soltar","Algunas cajas llevan varias fichas. Arrastra una ficha (o tócala y luego toca una caja). Arrástrala de regreso para cambiar tu respuesta."], dd_slots:["Arrastrar y soltar","Algunas fichas sobran. Arrastra una ficha a cada caja (o toca la ficha y luego la caja). Toca una ficha colocada para regresarla."],
+      inline:["Opción en línea","Llena cada espacio y vuelve a leer toda la oración."], multi:["Selección múltiple","“Selecciona TODAS” nunca dice cuántas. Juzga cada opción por separado."],
+      multipart:["Varias partes","Contesta ambas partes. La parte B casi siempre usa la parte A."], text:["Respuesta escrita","Escribe solo el número, sin unidades. Usa - para negativos y / para fracciones."],
+      grid:["Tabla de correspondencia","Elige una respuesta en cada fila. Una columna puede usarse más de una vez o ninguna."], graph_line:["Gráfica","Marca dos puntos exactamente sobre la recta. Comprueba cada uno en la ecuación."],
+      graph_ineq:["Gráfica","Primero elige continua o punteada, marca dos puntos y luego sombrea. Comprueba el sombreado con un punto de prueba como (0, 0)."], numline:["Recta numérica","Primero elige abierto o cerrado, luego coloca el punto y después la dirección."],
+      hotspot:["Punto activo","Cuenta cuántos debes seleccionar. Haz clic otra vez para quitar la selección."], mc:["Opción múltiple","Lee todas las opciones antes de elegir."] }
+  };
+
+  var S = { lang: 'en', screen: 'start', id: '', i: 0, ans: {}, msg: '', msgCls: '', sendState: '', result: null };
+  var app = document.getElementById('app');
+  var t = function (k) { return T[S.lang][k]; };
+  function key() { return 'dillo-tm8-' + S.id; }
+  function save() { try { localStorage.setItem(key(), JSON.stringify({ ans: S.ans, i: S.i, lang: S.lang })); } catch (e) {} }
+  function el(tag, attrs, html) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === 'on') { for (var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); } else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; }
+  function txt(it) { return it[S.lang] || it.en; }
+
+  // ---------- language
+  function setLang(l) { S.lang = l; document.documentElement.lang = l; document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en'); document.getElementById('lang-es').setAttribute('aria-pressed', l === 'es');
+    document.getElementById('subtitle').textContent = t('sub') + (CLASS ? ' · ' + CLASS : ''); if (S.id) save(); render(); }
+  document.getElementById('lang-en').onclick = function () { setLang('en'); };
+  document.getElementById('lang-es').onclick = function () { setLang('es'); };
+
+  function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); }
+
+  // ---------- start
+  function renderStart() {
+    var c = el('section', { 'class': 'card' });
+    c.appendChild(el('h1', null, t('welcome')));
+    c.appendChild(el('p', null, t('intro')));
+    if (!SERVER) c.appendChild(el('p', { 'class': 'muted' }, t('practice')));
+    var lab = el('label', { 'for': 'sid' }, t('idl')); c.appendChild(lab);
+    var row = el('div', { 'class': 'row' });
+    var inp = el('input', { id: 'sid', 'class': 'idin', inputmode: 'numeric', autocomplete: 'off', value: S.id });
+    var go = el('button', { 'class': 'btn pri', type: 'button' }, t('start'));
+    row.appendChild(inp); row.appendChild(go); c.appendChild(row);
+    var m = el('p', { 'class': S.msgCls || 'muted', role: 'status' }, S.msg || ''); c.appendChild(m);
+    function begin() {
+      var v = inp.value.trim();
+      if (!/^\d{1,12}$/.test(v)) { S.msg = t('idbad'); S.msgCls = 'err'; render(); return; }
+      S.id = v;
+      var startNow = function () {
+        try { var saved = JSON.parse(localStorage.getItem(key()) || 'null'); if (saved && saved.ans) { S.ans = saved.ans; S.i = saved.i || 0; S.msg = t('resume'); } } catch (e) {}
+        S.screen = 'item'; render();
+      };
+      if (!SERVER) { startNow(); return; }
+      m.textContent = t('checking'); m.className = 'muted'; go.disabled = true;
+      fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v))
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else startNow(); })
+        .catch(function () { S.msg = t('idoffline'); S.msgCls = 'muted'; startNow(); });
+    }
+    go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
+    app.appendChild(c); inp.focus();
+  }
+
+  // ---------- items
+  function answered(it) {
+    var a = S.ans[it.n]; if (a == null) return false;
+    switch (it.type) {
+      case 'multi': return a.length > 0;
+      case 'inline': case 'grid': case 'dd_slots': return a.every(function (x) { return x !== null && x !== '' && x !== undefined; });
+      case 'dd_sort': return a.every(function (x) { return x !== null; });
+      case 'multipart': return a.a != null && String(a.b || '').trim() !== '';
+      case 'text': return String(a).trim() !== '';
+      case 'graph_line': return a.pts && a.pts.length === 2;
+      case 'graph_ineq': return a.pts && a.pts.length === 2 && a.shade != null && a.dashed != null;
+      case 'numline': return a.x != null && a.closed != null && !!a.dir;
+      case 'hotspot': return a.length > 0;
+      case 'mc': return a != null;
+    }
+    return false;
+  }
+  function setAns(it, v) { S.ans[it.n] = v; save(); var b = document.querySelector('.map button[data-i="' + (it.n - 1) + '"]'); if (b) b.classList.toggle('done', answered(it)); }
+
+  function renderItem() {
+    var it = BC_ITEMS[S.i], tx = txt(it), ty = TYPES[S.lang][it.type];
+    var c = el('section', { 'class': 'card' });
+    if (S.msg) { c.appendChild(el('p', { 'class': S.msgCls || 'ok', role: 'status' }, S.msg)); S.msg = ''; S.msgCls = ''; }
+    var h = el('div', { 'class': 'qhead' });
+    h.appendChild(el('div', { 'class': 'qnum' }, t('q') + ' ' + it.n + ' ' + t('of') + ' ' + N));
+    h.appendChild(el('div', null, '<span class="chip">' + ty[0] + '</span> <span class="muted">' + t('you') + ': ' + S.id + '</span>'));
+    c.appendChild(h);
+    c.appendChild(el('div', { 'class': 'tip' }, '<b>' + t('how') + '</b>' + ty[1]));
+    var body = el('div');
+    if (it.graph && it.type !== 'multi') body.appendChild(fnGraph(it.graph));
+    ({ dd_sort: ddSort, dd_slots: ddSlots, inline: inline, multi: multi, multipart: multipart, text: textEntry, grid: grid, graph_line: graph, graph_ineq: graph, numline: numline, hotspot: hotspot, mc: mc })[it.type](it, tx, body);
+    c.appendChild(body);
+    var nav = el('div', { 'class': 'nav' });
+    var b1 = el('button', { 'class': 'btn', type: 'button' }, '← ' + t('back')); b1.disabled = S.i === 0;
+    b1.onclick = function () { S.i--; save(); render(); };
+    var b2 = S.i < N - 1 ? el('button', { 'class': 'btn dark', type: 'button' }, t('next') + ' →') : el('button', { 'class': 'btn pri', type: 'button' }, t('review'));
+    b2.onclick = function () { if (S.i < N - 1) { S.i++; save(); render(); } else { S.screen = 'review'; render(); } };
+    nav.appendChild(b1); nav.appendChild(b2); c.appendChild(nav);
+    var map = el('nav', { 'class': 'map', 'aria-label': t('q') });
+    BC_ITEMS.forEach(function (x, k) {
+      var b = el('button', { type: 'button', 'data-i': k, 'aria-label': t('q') + ' ' + x.n, 'class': (answered(x) ? 'done ' : '') + (k === S.i ? 'cur' : '') }, x.n);
+      b.onclick = function () { S.i = k; save(); render(); }; map.appendChild(b);
+    });
+    var rv = el('button', { 'class': 'btn', type: 'button', style: 'margin-left:auto;min-height:40px' }, t('review')); rv.onclick = function () { S.screen = 'review'; render(); };
+    map.appendChild(rv);
+    c.appendChild(map);
+    app.appendChild(c);
+  }
+
+  function qtext(body, html) { body.appendChild(el('p', { 'class': 'q' }, html)); }
+
+  function mc(it, tx, body) {
+    qtext(body, tx.q); var opts = tx.opts || it.opts, box = el('div', { 'class': 'opts', role: 'radiogroup' });
+    opts.forEach(function (o, k) { var id = 'o' + it.n + '_' + k;
+      var lab = el('label', { 'class': 'opt', 'for': id }); var r = el('input', { type: 'radio', name: 'q' + it.n, id: id });
+      r.checked = S.ans[it.n] === k; r.onchange = function () { setAns(it, k); };
+      lab.appendChild(r); lab.appendChild(el('span', null, String.fromCharCode(65 + k) + '. ' + o)); box.appendChild(lab); });
+    body.appendChild(box);
+  }
+  function multi(it, tx, body) {
+    if (it.graph) body.appendChild(fnGraph(it.graph));
+    qtext(body, tx.q); var opts = tx.opts || it.opts, cur = (S.ans[it.n] || []).slice(), box = el('div', { 'class': 'opts' });
+    opts.forEach(function (o, k) { var id = 'o' + it.n + '_' + k;
+      var lab = el('label', { 'class': 'opt', 'for': id }); var c = el('input', { type: 'checkbox', id: id });
+      c.checked = cur.indexOf(k) >= 0;
+      c.onchange = function () { var a = (S.ans[it.n] || []).filter(function (x) { return x !== k; }); if (c.checked) a.push(k); a.sort(); setAns(it, a); };
+      lab.appendChild(c); lab.appendChild(el('span', null, String.fromCharCode(65 + k) + '. ' + o)); box.appendChild(lab); });
+    body.appendChild(box);
+  }
+  function inline(it, tx, body) {
+    qtext(body, tx.q);
+    var parts = tx.parts || it.parts, p = el('p', { 'class': 'inline-q' }), slot = 0, cur = S.ans[it.n] || [];
+    var nSel = parts.filter(function (x) { return typeof x !== 'string'; }).length;
+    if (cur.length !== nSel) cur = new Array(nSel).fill(null);
+    parts.forEach(function (x) {
+      if (typeof x === 'string') { p.appendChild(el('span', null, x)); return; }
+      var k = slot++, s = el('select', { 'aria-label': (k + 1) + '' });
+      s.appendChild(el('option', { value: '' }, t('choose')));
+      x.opts.forEach(function (o, j) { var op = el('option', { value: it.byIndex ? j : o }, o); s.appendChild(op); });
+      s.value = cur[k] == null ? '' : String(cur[k]);
+      s.onchange = function () { var a = (S.ans[it.n] || new Array(nSel).fill(null)).slice(); a[k] = s.value === '' ? null : (it.byIndex ? +s.value : s.value); setAns(it, a); };
+      p.appendChild(s);
+    });
+    body.appendChild(p);
+  }
+  function textBox(cur, onv, label) {
+    var w = el('div', { 'class': 'row' }); var id = 'ti' + Math.random().toString(36).slice(2);
+    w.appendChild(el('label', { 'for': id }, label || t('type')));
+    var i = el('input', { id: id, 'class': 'ti', inputmode: 'decimal', autocomplete: 'off' }); i.value = cur == null ? '' : cur;
+    i.oninput = function () { onv(i.value); }; w.appendChild(i); return w;
+  }
+  function textEntry(it, tx, body) {
+    qtext(body, tx.q);
+    if (it.table) { var tb = el('table', { 'class': 'data' }); it.table.forEach(function (r, k) { var tr = el('tr'); tr.appendChild(el('th', { scope: 'row' }, tx.h[k])); r.forEach(function (v) { tr.appendChild(el('td', null, v)); }); tb.appendChild(tr); }); body.appendChild(tb); }
+    body.appendChild(textBox(S.ans[it.n], function (v) { setAns(it, v); }));
+  }
+  function multipart(it, tx, body) {
+    qtext(body, tx.q); var cur = S.ans[it.n] || { a: null, b: '' };
+    body.appendChild(el('p', { 'class': 'q' }, '<b>' + tx.a + '</b>'));
+    var box = el('div', { 'class': 'opts' });
+    (tx.opts || it.opts).forEach(function (o, k) { var id = 'o' + it.n + '_' + k; var lab = el('label', { 'class': 'opt', 'for': id }); var r = el('input', { type: 'radio', name: 'q' + it.n, id: id });
+      r.checked = cur.a === k; r.onchange = function () { var a = Object.assign({ a: null, b: '' }, S.ans[it.n]); a.a = k; setAns(it, a); };
+      lab.appendChild(r); lab.appendChild(el('span', null, String.fromCharCode(65 + k) + '. ' + o)); box.appendChild(lab); });
+    body.appendChild(box);
+    body.appendChild(el('p', { 'class': 'q', style: 'margin-top:16px' }, '<b>' + tx.b + '</b>'));
+    body.appendChild(textBox(cur.b, function (v) { var a = Object.assign({ a: null, b: '' }, S.ans[it.n]); a.b = v; setAns(it, a); }));
+  }
+  function grid(it, tx, body) {
+    qtext(body, tx.q); var cur = S.ans[it.n] || new Array(it.rows.length).fill(null);
+    var tb = el('table', { 'class': 'grid' }), th = el('tr'); th.appendChild(el('th', null, '')); var cols = tx.cols || it.cols; cols.forEach(function (c) { th.appendChild(el('th', { scope: 'col' }, c)); });
+    var thead = el('thead'); thead.appendChild(th); tb.appendChild(thead); var tbody = el('tbody');
+    (tx.rows || it.rows).forEach(function (r, i) { var tr = el('tr'); tr.appendChild(el('th', { scope: 'row' }, r));
+      cols.forEach(function (c, j) { var td = el('td'); var x = el('input', { type: 'radio', name: 'g' + it.n + '_' + i, 'aria-label': r.replace(/<[^>]+>/g, '') + ' = ' + c.replace(/<[^>]+>/g, '') });
+        x.checked = cur[i] === j; x.onchange = function () { var a = (S.ans[it.n] || new Array(it.rows.length).fill(null)).slice(); a[i] = j; setAns(it, a); };
+        td.appendChild(x); tr.appendChild(td); });
+      tbody.appendChild(tr); });
+    tb.appendChild(tbody); body.appendChild(tb);
+  }
+
+  // drag and drop (pointer drag via HTML5 + tap-to-place)
+  var picked = null;
+  function makeTile(html, data, onTap) {
+    var b = el('button', { type: 'button', 'class': 'tile', draggable: 'true' }, html);
+    b.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', JSON.stringify(data)); });
+    b.onclick = function (e) { e.stopPropagation(); onTap(b); };
+    return b;
+  }
+  function makeZone(node, onDrop) {
+    node.addEventListener('dragover', function (e) { e.preventDefault(); node.classList.add('drop-hint'); });
+    node.addEventListener('dragleave', function () { node.classList.remove('drop-hint'); });
+    node.addEventListener('drop', function (e) { e.preventDefault(); node.classList.remove('drop-hint'); try { onDrop(JSON.parse(e.dataTransfer.getData('text/plain'))); } catch (x) {} });
+    node.addEventListener('click', function () { if (picked) { var p = picked; picked = null; onDrop(p); } });
+  }
+  function ddSort(it, tx, body) {
+    qtext(body, tx.q); var cur = S.ans[it.n] || new Array(it.tiles.length).fill(null);
+    var put = function (tile, where) { var a = (S.ans[it.n] || new Array(it.tiles.length).fill(null)).slice(); a[tile] = where; setAns(it, a); render(); };
+    function zone(label, where) {
+      var wrap = el('div'); if (label) wrap.appendChild(el('div', { 'class': 'boxl' }, label));
+      var z = el('div', { 'class': where === null ? 'pool' : 'box', role: 'group', 'aria-label': label || t('pool') });
+      it.tiles.forEach(function (h, k) { if (cur[k] === where) z.appendChild(makeTile(h, { tile: k }, function (b) { if (picked && picked.tile === k) { picked = null; b.classList.remove('sel'); } else { picked = { tile: k }; document.querySelectorAll('.tile.sel').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); } })); });
+      makeZone(z, function (d) { put(d.tile, where); }); wrap.appendChild(z); return wrap;
+    }
+    body.appendChild(zone(t('pool'), null));
+    var bx = el('div', { 'class': 'boxes' }); bx.appendChild(zone(tx.boxes[0], 0)); bx.appendChild(zone(tx.boxes[1], 1)); body.appendChild(bx);
+  }
+  function ddSlots(it, tx, body) {
+    qtext(body, tx.q); var nS = (tx.template || it.template).filter(function (x) { return typeof x === 'number'; }).length;
+    var cur = S.ans[it.n] || new Array(nS).fill(null);
+    var put = function (tile, slot) { var a = (S.ans[it.n] || new Array(nS).fill(null)).slice(); for (var i = 0; i < a.length; i++) if (a[i] === tile) a[i] = null; if (slot !== null) a[slot] = tile; setAns(it, a); render(); };
+    var tap = function (k) { return function (b) { if (picked && picked.tile === k) { picked = null; b.classList.remove('sel'); } else { picked = { tile: k }; document.querySelectorAll('.tile.sel').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); } }; };
+    var pool = el('div', { 'class': 'pool', role: 'group', 'aria-label': t('pool') });
+    it.tiles.forEach(function (h, k) { if (cur.indexOf(k) < 0) pool.appendChild(makeTile(h, { tile: k }, tap(k))); });
+    makeZone(pool, function (d) { put(d.tile, null); });
+    body.appendChild(pool);
+    var eq = el('p', { 'class': 'eq' });
+    (tx.template || it.template).forEach(function (x) {
+      if (typeof x === 'string') { eq.appendChild(el('span', null, x)); return; }
+      var s = el('span', { 'class': 'slot', role: 'group', 'aria-label': 'box ' + (x + 1) });
+      if (cur[x] !== null && cur[x] !== undefined) { var k = cur[x]; s.appendChild(makeTile(it.tiles[k], { tile: k }, function () { put(k, null); })); }
+      makeZone(s, function (d) { put(d.tile, x); }); eq.appendChild(s);
+    });
+    body.appendChild(eq);
+  }
+
+  // coordinate plane tools
+  var NS = 'http://www.w3.org/2000/svg';
+  function sv(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function plane(size, r, step) {
+    var s = sv('svg', { width: size, height: size, viewBox: '0 0 ' + size + ' ' + size, role: 'img' }), u = size / (2 * r);
+    for (var i = -r; i <= r; i++) { var p = (i + r) * u;
+      s.appendChild(sv('line', { x1: p, y1: 0, x2: p, y2: size, stroke: i === 0 ? '#1c2541' : '#e2dccd', 'stroke-width': i === 0 ? 2 : 1 }));
+      s.appendChild(sv('line', { x1: 0, y1: p, x2: size, y2: p, stroke: i === 0 ? '#1c2541' : '#e2dccd', 'stroke-width': i === 0 ? 2 : 1 }));
+      if (i !== 0 && Math.abs(i) < r && i % step === 0) { var tx = sv('text', { x: p, y: size / 2 + 14, 'font-size': 11, 'text-anchor': 'middle', fill: '#555' }); tx.textContent = i; s.appendChild(tx);
+        var ty = sv('text', { x: size / 2 - 6, y: size - p + 4, 'font-size': 11, 'text-anchor': 'end', fill: '#555' }); ty.textContent = i; s.appendChild(ty); } }
+    return { svg: s, X: function (x) { return (x + r) * u; }, Y: function (y) { return (r - y) * u; }, inv: function (px, py) { return [px / u - r, r - py / u]; }, r: r };
+  }
+  function graph(it, tx, body) {
+    qtext(body, tx.q); var ineq = it.type === 'graph_ineq';
+    var cur = S.ans[it.n] || { pts: [] }; cur = { pts: (cur.pts || []).slice(), dashed: cur.dashed, shade: cur.shade };
+    var wrap = el('div', { 'class': 'tool' }), P = plane(400, 10, 2), svg = P.svg;
+    svg.setAttribute('aria-label', 'coordinate grid');
+    var a = cur.pts;
+    if (a.length === 2 && (a[0][0] !== a[1][0] || a[0][1] !== a[1][1])) {
+      var x1 = a[0][0], y1 = a[0][1], x2 = a[1][0], y2 = a[1][1], R = P.r, ends;
+      if (x1 === x2) ends = [[x1, -R], [x1, R]]; else { var m = (y2 - y1) / (x2 - x1), b = y1 - m * x1; ends = [[-R, m * -R + b], [R, m * R + b]]; }
+      if (ineq && cur.shade != null) {
+        var big = 1000, poly;
+        if (x1 === x2) poly = cur.shade > 0 ? [[x1, -big], [big, -big], [big, big], [x1, big]] : [[x1, -big], [-big, -big], [-big, big], [x1, big]];
+        else { var m2 = (y2 - y1) / (x2 - x1), b2 = y1 - m2 * x1, yy = function (x) { return m2 * x + b2; }; var off = cur.shade > 0 ? big : -big;
+          poly = [[-R, yy(-R)], [R, yy(R)], [R, yy(R) + off], [-R, yy(-R) + off]]; }
+        svg.appendChild(sv('polygon', { points: poly.map(function (p) { return P.X(p[0]) + ',' + P.Y(p[1]); }).join(' '), fill: 'rgba(47,79,162,.22)' }));
+      }
+      svg.appendChild(sv('line', { x1: P.X(ends[0][0]), y1: P.Y(ends[0][1]), x2: P.X(ends[1][0]), y2: P.Y(ends[1][1]), stroke: '#2f4fa2', 'stroke-width': 3, 'stroke-dasharray': (ineq && cur.dashed) ? '10 7' : 'none' }));
+    }
+    a.forEach(function (p) { svg.appendChild(sv('circle', { cx: P.X(p[0]), cy: P.Y(p[1]), r: 7, fill: '#f28a2e', stroke: '#1c2541', 'stroke-width': 2 })); });
+    var two = a.length === 2;
+    svg.addEventListener('click', function (e) {
+      var rc = svg.getBoundingClientRect(), sc = 400 / rc.width, q = P.inv((e.clientX - rc.left) * sc, (e.clientY - rc.top) * sc);
+      var gx = Math.round(q[0]), gy = Math.round(q[1]);
+      if (ineq && two && !a.some(function (p) { return p[0] === gx && p[1] === gy; })) {
+        var X1 = a[0][0], Y1 = a[0][1], X2 = a[1][0], Y2 = a[1][1];
+        cur.shade = X1 === X2 ? Math.sign(q[0] - X1) : Math.sign(q[1] - (Y1 + (Y2 - Y1) / (X2 - X1) * (q[0] - X1))) || null;
+      } else {
+        var idx = a.findIndex(function (p) { return p[0] === gx && p[1] === gy; });
+        if (idx >= 0) a.splice(idx, 1); else if (a.length < 2) a.push([gx, gy]); else return;
+        cur.shade = null;
+      }
+      setAns(it, cur); render();
+    });
+    wrap.appendChild(svg);
+    var tb = el('div', { 'class': 'toolbar' });
+    if (ineq) { var seg = el('div', { 'class': 'seg', role: 'group' });
+      [['solid', false], ['dashed', true]].forEach(function (o) { var b = el('button', { type: 'button', 'aria-pressed': String(cur.dashed === o[1]) }, t(o[0])); b.onclick = function () { cur.dashed = o[1]; setAns(it, cur); render(); }; seg.appendChild(b); });
+      tb.appendChild(seg); }
+    tb.appendChild(el('p', { 'class': 'muted' }, (ineq && two) ? t('shade') : t('plot')));
+    tb.appendChild(el('p', { 'class': 'muted' }, a.map(function (p) { return '(' + p[0] + ', ' + p[1] + ')'; }).join('  ')));
+    var clr = el('button', { 'class': 'btn', type: 'button' }, t('reset')); clr.onclick = function () { setAns(it, null); delete S.ans[it.n]; save(); render(); }; tb.appendChild(clr);
+    wrap.appendChild(tb); body.appendChild(wrap);
+  }
+  function numline(it, tx, body) {
+    qtext(body, tx.q); var cur = Object.assign({ x: null, closed: null, dir: null }, S.ans[it.n]);
+    var W = 720, H = 110, R = 10, u = (W - 60) / (2 * R), X = function (x) { return 30 + (x + R) * u; };
+    var s = sv('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'number line' });
+    s.appendChild(sv('line', { x1: 10, y1: 55, x2: W - 10, y2: 55, stroke: '#1c2541', 'stroke-width': 2 }));
+    s.appendChild(sv('path', { d: 'M10 55 l12 -7 v14 z M' + (W - 10) + ' 55 l-12 -7 v14 z', fill: '#1c2541' }));
+    for (var i = -R; i <= R; i++) { s.appendChild(sv('line', { x1: X(i), y1: 47, x2: X(i), y2: 63, stroke: '#1c2541', 'stroke-width': 1.5 }));
+      var lb = sv('text', { x: X(i), y: 85, 'font-size': 14, 'text-anchor': 'middle', fill: '#1c2541' }); lb.textContent = i; s.appendChild(lb); }
+    if (cur.x != null) {
+      if (cur.dir) s.appendChild(sv('line', { x1: X(cur.x), y1: 55, x2: cur.dir === 'left' ? 16 : W - 16, y2: 55, stroke: '#2f4fa2', 'stroke-width': 6 }));
+      s.appendChild(sv('circle', { cx: X(cur.x), cy: 55, r: 9, fill: cur.closed === false ? '#fff' : (cur.closed ? '#2f4fa2' : '#f28a2e'), stroke: '#2f4fa2', 'stroke-width': 3 }));
+    }
+    s.addEventListener('click', function (e) { var rc = s.getBoundingClientRect(), px = (e.clientX - rc.left) * (W / rc.width); var x = Math.round((px - 30) / u - R); if (x < -R || x > R) return; cur.x = x; setAns(it, cur); render(); });
+    var wrap = el('div', { 'class': 'tool' }); var box = el('div', { style: 'max-width:100%;overflow-x:auto' }); box.appendChild(s); wrap.appendChild(box);
+    var tb = el('div', { 'class': 'toolbar' });
+    var s1 = el('div', { 'class': 'seg' }); [['open', false], ['closed', true]].forEach(function (o) { var b = el('button', { type: 'button', 'aria-pressed': String(cur.closed === o[1]) }, t(o[0])); b.onclick = function () { cur.closed = o[1]; setAns(it, cur); render(); }; s1.appendChild(b); });
+    var s2 = el('div', { 'class': 'seg' }); [['left', 'left'], ['rgt', 'right']].forEach(function (o) { var b = el('button', { type: 'button', 'aria-pressed': String(cur.dir === o[1]) }, (o[1] === 'left' ? '← ' : '') + t(o[0]) + (o[1] === 'right' ? ' →' : '')); b.onclick = function () { cur.dir = o[1]; setAns(it, cur); render(); }; s2.appendChild(b); });
+    tb.appendChild(s1); tb.appendChild(el('p', { 'class': 'muted' }, t('place'))); tb.appendChild(s2);
+    var clr = el('button', { 'class': 'btn', type: 'button' }, t('reset')); clr.onclick = function () { delete S.ans[it.n]; save(); render(); }; tb.appendChild(clr);
+    wrap.appendChild(tb); body.appendChild(wrap);
+  }
+  function fnGraph(g) {
+    var W = 400, H = 300, sx = W / (g.xmax - g.xmin), sy = H / (g.ymax - g.ymin), X = function (x) { return (x - g.xmin) * sx; }, Y = function (y) { return H - (y - g.ymin) * sy; };
+    var xs = g.xstep || 2, ys = g.ystep || 2, gx = g.xgrid || 1, gy = g.ygrid || 1, near = function (v, k) { return Math.abs(v / k - Math.round(v / k)) < 1e-9; };
+    var s = sv('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': g.label.replace(/<[^>]+>/g, '') });
+    for (var x = Math.ceil(g.xmin / gx) * gx; x <= g.xmax + 1e-9; x += gx) { s.appendChild(sv('line', { x1: X(x), y1: 0, x2: X(x), y2: H, stroke: near(x, 1e9) ? '#1c2541' : '#e2dccd', 'stroke-width': near(x, 1e9) ? 2 : 1 }));
+      if (!near(x, 1e9) && near(x, xs) && x > g.xmin + 1e-9 && x < g.xmax - 1e-9) { var a = sv('text', { x: X(x), y: Y(0) + 14, 'font-size': 11, 'text-anchor': 'middle', fill: '#555' }); a.textContent = Math.round(x * 100) / 100; s.appendChild(a); } }
+    for (var y = Math.ceil(g.ymin / gy) * gy; y <= g.ymax + 1e-9; y += gy) { s.appendChild(sv('line', { x1: 0, y1: Y(y), x2: W, y2: Y(y), stroke: near(y, 1e9) ? '#1c2541' : '#e2dccd', 'stroke-width': near(y, 1e9) ? 2 : 1 }));
+      if (!near(y, 1e9) && near(y, ys) && y > g.ymin + 1e-9 && y < g.ymax - 1e-9) { var b = sv('text', { x: X(0) - 5, y: Y(y) + 4, 'font-size': 11, 'text-anchor': 'end', fill: '#555' }); b.textContent = Math.round(y * 100) / 100; s.appendChild(b); } }
+    var seg2 = function (fn) { var f = new Function('x', 'return ' + fn); return 'M' + X(g.xmin) + ' ' + Y(f(g.xmin)) + 'L' + X(g.xmax) + ' ' + Y(f(g.xmax)); };
+    if (g.ineqs) { // [{fn, dash, shade:+1 above / -1 below}]; g.overlap shades only the region all of them share
+      var half = function (q) { var f = new Function('x', 'return ' + q.fn), yb = q.shade > 0 ? -H : 2 * H;
+        return X(g.xmin) + ',' + Y(f(g.xmin)) + ' ' + X(g.xmax) + ',' + Y(f(g.xmax)) + ' ' + X(g.xmax) + ',' + yb + ' ' + X(g.xmin) + ',' + yb; };
+      if (g.overlap) { var inner = sv('rect', { x: 0, y: 0, width: W, height: H, fill: 'rgba(47,79,162,.26)' }), defs = sv('defs', {});
+        s.appendChild(defs);
+        g.ineqs.forEach(function (q, k) { var id = 'cp' + Math.random().toString(36).slice(2); var cp = sv('clipPath', { id: id }); cp.appendChild(sv('polygon', { points: half(q) })); defs.appendChild(cp);
+          var gg = sv('g', { 'clip-path': 'url(#' + id + ')' }); gg.appendChild(inner); inner = gg; });
+        s.appendChild(inner);
+      } else g.ineqs.forEach(function (q) { s.appendChild(sv('polygon', { points: half(q), fill: 'rgba(47,79,162,.22)' })); });
+      g.ineqs.forEach(function (q) { s.appendChild(sv('path', { d: seg2(q.fn), fill: 'none', stroke: '#2f4fa2', 'stroke-width': 3, 'stroke-dasharray': q.dash ? '10 7' : 'none' })); });
+    }
+    (g.lines || []).forEach(function (q) { s.appendChild(sv('path', { d: seg2(q.fn), fill: 'none', stroke: q.color || '#2f4fa2', 'stroke-width': 3, 'stroke-dasharray': q.dash ? '10 7' : 'none' })); });
+    if (g.fn) { var f = new Function('x', 'return ' + g.fn), d = '', x0 = g.dom ? g.dom[0] : g.xmin, x1 = g.dom ? g.dom[1] : g.xmax;
+      for (var px = X(x0); px <= X(x1) + 0.01; px += 2) { var xx = g.xmin + px / sx, yy = f(xx); d += (d ? 'L' : 'M') + px.toFixed(1) + ' ' + Math.max(-50, Math.min(H + 50, Y(yy))).toFixed(1); }
+      s.appendChild(sv('path', { d: d, fill: 'none', stroke: '#2f4fa2', 'stroke-width': 3, 'stroke-dasharray': g.dash ? '10 7' : 'none' })); }
+    (g.labels || []).forEach(function (L) { var lt = sv('text', { x: X(L[0]), y: Y(L[1]) + 6, 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#c2410c', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }); lt.textContent = L[2]; s.appendChild(lt); });
+    (g.pts || []).forEach(function (p) { s.appendChild(sv('circle', { cx: X(p[0]), cy: Y(p[1]), r: 5, fill: '#f28a2e', stroke: '#1c2541', 'stroke-width': 2 })); });
+    if (g.xl) { var tx = sv('text', { x: W - 6, y: Y(0) + 30 < H ? Y(0) + 30 : Y(0) - 8, 'font-size': 12, 'font-weight': 600, 'text-anchor': 'end', fill: '#1c2541' }); tx.textContent = S.lang === 'es' && g.xles ? g.xles : g.xl; s.appendChild(tx); }
+    if (g.yl) { var ty = sv('text', { x: X(0) + 8, y: 14, 'font-size': 12, 'font-weight': 600, 'text-anchor': 'start', fill: '#1c2541' }); ty.textContent = S.lang === 'es' && g.yles ? g.yles : g.yl; s.appendChild(ty); }
+    var w = el('figure', { style: 'margin:0 0 12px' }); w.appendChild(s); w.appendChild(el('figcaption', { 'class': 'muted' }, S.lang === 'es' && g.labeles ? g.labeles : g.label)); return w;
+  }
+  function hotspot(it, tx, body) {
+    qtext(body, tx.q); var cur = (S.ans[it.n] || []).slice();
+    var P = plane(400, 10, 2), s = P.svg, f = new Function('x', 'return ' + it.fn), d = '';
+    for (var x = -10; x <= 10; x += 0.1) { var y = f(x); d += (d ? 'L' : 'M') + P.X(x).toFixed(1) + ' ' + Math.max(-40, Math.min(440, P.Y(y))).toFixed(1); }
+    s.appendChild(sv('path', { d: d, fill: 'none', stroke: '#2f4fa2', 'stroke-width': 3 }));
+    it.pts.forEach(function (p, k) { var on = cur.indexOf(k) >= 0;
+      var c = sv('circle', { cx: P.X(p[0]), cy: P.Y(p[1]), r: on ? 11 : 8, fill: on ? '#f28a2e' : '#fff', stroke: '#1c2541', 'stroke-width': 2.5, tabindex: 0, role: 'button', 'aria-pressed': String(on), 'aria-label': '(' + p[0] + ', ' + p[1] + ')', style: 'cursor:pointer' });
+      var tog = function () { var a = (S.ans[it.n] || []).filter(function (q) { return q !== k; }); if (!on) a.push(k); a.sort(); setAns(it, a); render(); };
+      c.addEventListener('click', tog); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+      s.appendChild(c); });
+    var w = el('div', { 'class': 'tool' }); w.appendChild(s); body.appendChild(w);
+  }
+
+  // ---------- scoring
+  function num(v) { if (v == null) return NaN; var s = String(v).replace(/[\s$,]/g, '').replace(/[−–]/g, '-'); if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) { var p = s.split('/'); return +p[0] / +p[1]; } return s === '' ? NaN : Number(s); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function onLine(p, L) { return Math.abs(p[1] - (L.m * p[0] + L.b)) < 1e-9; }
+  function score(it) {
+    var a = S.ans[it.n]; if (!answered(it)) return 0;
+    switch (it.type) {
+      case 'mc': return a === it.answer ? 1 : 0;
+      case 'multi': case 'hotspot': return same(a.slice().sort(), it.answer) ? 1 : 0;
+      case 'inline': return same(a, it.answer) ? 1 : 0;
+      case 'grid': case 'dd_sort': case 'dd_slots': return same(a, it.answer) ? 1 : 0;
+      case 'text': return Math.abs(num(a) - it.answer) < 1e-9 ? 1 : 0;
+      case 'multipart': return (a.a === it.answer.a && Math.abs(num(a.b) - it.answer.b) < 1e-9) ? 1 : 0;
+      case 'graph_line': return (!same(a.pts[0], a.pts[1]) && onLine(a.pts[0], it.line) && onLine(a.pts[1], it.line)) ? 1 : 0;
+      case 'graph_ineq': return (!same(a.pts[0], a.pts[1]) && onLine(a.pts[0], it.line) && onLine(a.pts[1], it.line) && a.dashed === it.dashed && a.shade === (it.below ? -1 : 1)) ? 1 : 0;
+      case 'numline': return (a.x === it.answer.x && a.closed === it.answer.closed && a.dir === it.answer.dir) ? 1 : 0;
+    }
+    return 0;
+  }
+
+  // ---------- review + submit
+  function renderReview() {
+    var c = el('section', { 'class': 'card' }); c.appendChild(el('h2', null, t('rvh')));
+    var miss = BC_ITEMS.filter(function (it) { return !answered(it); });
+    if (!miss.length) c.appendChild(el('p', { 'class': 'ok' }, t('rvall')));
+    else { c.appendChild(el('p', null, t('rvmiss'))); var m = el('div', { 'class': 'map' });
+      miss.forEach(function (it) { var b = el('button', { type: 'button' }, it.n); b.onclick = function () { S.i = it.n - 1; S.screen = 'item'; render(); }; m.appendChild(b); });
+      c.appendChild(m); c.appendChild(el('p', { 'class': 'muted' }, t('rvnote'))); }
+    var nav = el('div', { 'class': 'nav' });
+    var k = el('button', { 'class': 'btn', type: 'button' }, '← ' + t('keep')); k.onclick = function () { S.screen = 'item'; render(); };
+    var s = el('button', { 'class': 'btn pri', type: 'button' }, t('submit')); s.onclick = submit;
+    nav.appendChild(k); nav.appendChild(s); c.appendChild(nav); app.appendChild(c);
+  }
+  function submit() {
+    var items = BC_ITEMS.map(score);
+    var pct = items.reduce(function (s, x) { return s + x; }, 0) / N;
+    S.result = { id: S.id, form: FORM, marker: MARKER, day: DAY, items: items, pct: pct, ts: new Date().toISOString(), lang: S.lang };
+    S.screen = 'results'; S.sendState = SERVER ? 'sending' : 'none'; render();
+    if (!SERVER) return;
+    fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'submit' }, S.result)) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { S.sendState = (j && j.ok) ? 'sent' : 'fail'; render(); })
+      .catch(function () { S.sendState = 'fail'; render(); });
+  }
+  function csv() {
+    var r = S.result; var head = ['student_id', 'form', 'marker', 'day', 'percent', 'submitted'].concat(r.items.map(function (_, k) { return 'item' + (k + 1); }));
+    return head.join(',') + '\n' + [r.id, r.form, r.marker, r.day, r.pct, r.ts].concat(r.items).join(',') + '\n';
+  }
+  function renderResults() {
+    var r = S.result, c = el('section', { 'class': 'card' });
+    c.appendChild(el('h1', null, t('done')));
+    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], none: ['muted', t('practice')] }[S.sendState];
+    c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
+    var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
+    dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_TM8_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+    c.appendChild(dl);
+    var total = r.items.reduce(function (s, x) { return s + x; }, 0);
+    c.appendChild(el('h2', { style: 'margin-top:22px' }, t('resh')));
+    c.appendChild(el('div', null, '<span class="muted">' + t('overall') + '</span><div class="big">' + Math.round(total / N * 100) + '%</div>'));
+    var tb = el('table', { 'class': 'res' }); tb.appendChild(el('tr', null, '<th scope="col">' + t('q') + '</th><th scope="col">TEKS</th><th scope="col"></th>'));
+    BC_ITEMS.forEach(function (it, k) { var ok = r.items[k] === 1;
+      tb.appendChild(el('tr', null, '<td><b>' + it.n + '</b> · ' + TYPES[S.lang][it.type][0] + '</td><td>' + it.teks + '</td><td><span class="pill ' + (ok ? 'l2' : 'l0') + '">' + (ok ? '✓ ' + t('right') : t('again')) + '</span></td>')); });
+    c.appendChild(el('p', null, t('pts') + ' <b>' + (5 + 2 * total) + '</b> ' + t('pts2')));
+    c.appendChild(tb); c.appendChild(el('p', { 'class': 'muted' }, t('resnote')));
+    app.appendChild(c);
+    if (S.sendState === 'sent') { try { localStorage.removeItem(key()); } catch (e) {} }
+  }
+
+  window.__dillo = { S: S, score: score, items: BC_ITEMS, render: render, answered: answered };
+  setLang(P.get('lang') === 'es' ? 'es' : 'en');
+})();
