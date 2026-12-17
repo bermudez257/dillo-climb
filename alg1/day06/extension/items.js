@@ -1,0 +1,37 @@
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 6 (Bundle 5 / Trail marker 5) · 5 items, 5 TEI types.
+   Theme: reasonable domain and range in real situations. Original items (c) Dillo Climb. */
+var EXT_CFG = { marker:"TM5", day:6, pass:4,
+  en:"Writing linear equations; domain and range: decide what values make sense in a real situation, and defend your choice.",
+  es:"Escribir ecuaciones lineales; dominio y rango: decide qué valores tienen sentido en una situación real y defiende tu decisión." };
+var BC_ITEMS = [
+ { n:1, tm:5, teks:"A.2A", type:"grid",
+   en:{ q:"Is the reasonable domain of each situation discrete (only certain values, like whole numbers) or continuous (every value in an interval)? Choose one answer in each row.", cols:["Discrete","Continuous"],
+        rows:["x = number of concert tickets sold","x = gallons of gas pumped","x = minutes a candle has burned","x = number of people on a bus"] },
+   es:{ q:"¿El dominio razonable de cada situación es discreto (solo ciertos valores, como números enteros) o continuo (todos los valores de un intervalo)? Elige una respuesta en cada fila.", cols:["Discreto","Continuo"],
+        rows:["x = número de boletos de concierto vendidos","x = galones de gasolina cargados","x = minutos que una vela lleva encendida","x = número de personas en un autobús"] },
+   rows:["tickets","gas","candle","bus"], cols:["Discrete","Continuous"], answer:[0,1,1,0] },
+ { n:2, tm:5, teks:"A.2A", type:"inline",
+   en:{ q:"A pool holds 18,000 gallons of water. It drains at 600 gallons per hour until it is empty. V(t) = 18,000 − 600t gives the gallons left after t hours. Choose from each drop-down menu.",
+        parts:["The reasonable domain is ",{opts:["0 ≤ t ≤ 30","0 ≤ t ≤ 18,000","t ≥ 0"]}," and the reasonable range is ",{opts:["0 ≤ V ≤ 18,000","0 ≤ V ≤ 30","V ≤ 18,000"]},"."] },
+   es:{ q:"Una piscina tiene 18,000 galones de agua. Se vacía a 600 galones por hora hasta quedar vacía. V(t) = 18,000 − 600t da los galones que quedan después de t horas. Elige de cada menú desplegable.",
+        parts:["El dominio razonable es ",{opts:["0 ≤ t ≤ 30","0 ≤ t ≤ 18,000","t ≥ 0"]}," y el rango razonable es ",{opts:["0 ≤ V ≤ 18,000","0 ≤ V ≤ 30","V ≤ 18,000"]},"."] },
+   answer:[0,0], byIndex:true },
+ { n:3, tm:5, teks:"A.2D", type:"text",
+   en:{ q:"The distance a car travels at a constant speed varies directly with time. The car travels 42 miles in 0.75 hour. How many miles does it travel in 2 hours? Type the number only." },
+   es:{ q:"La distancia que recorre un carro a velocidad constante varía directamente con el tiempo. El carro recorre 42 millas en 0.75 hora. ¿Cuántas millas recorre en 2 horas? Escribe solo el número." },
+   answer:112 },
+ { n:4, tm:5, teks:"A.2C", type:"multipart",
+   en:{ q:"A kayak rental costs a $25 fee plus $8 per hour. Kayaks can be rented for at most 6 hours. Let c be the cost for h hours.",
+        a:"Part A: Which equation models the cost?", b:"Part B: What is the greatest value in the reasonable range? Type the number of dollars only.",
+        opts:["c = 25h + 8","c = 8h + 25","c = 33h","c = 8h − 25"] },
+   es:{ q:"Rentar un kayak cuesta $25 de cuota más $8 por hora. Los kayaks se pueden rentar por 6 horas como máximo. Sea c el costo por h horas.",
+        a:"Parte A: ¿Qué ecuación representa el costo?", b:"Parte B: ¿Cuál es el mayor valor del rango razonable? Escribe solo el número de dólares.",
+        opts:["c = 25h + 8","c = 8h + 25","c = 33h","c = 8h − 25"] },
+   opts:["c = 25h + 8","c = 8h + 25","c = 33h","c = 8h − 25"], answer:{a:1,b:73} },
+ { n:5, tm:5, teks:"A.2G", type:"multi",
+   en:{ q:"Select ALL the true statements.",
+        opts:["The line x = 4 is vertical and its slope is undefined.","The line y = −2 has a slope of 0.","The line parallel to the x-axis through (3, 5) is x = 3.","The line perpendicular to the x-axis through (3, 5) is x = 3.","The line y = 0 is the y-axis."] },
+   es:{ q:"Selecciona TODAS las afirmaciones verdaderas.",
+        opts:["La recta x = 4 es vertical y su pendiente no está definida.","La recta y = −2 tiene pendiente 0.","La recta paralela al eje x que pasa por (3, 5) es x = 3.","La recta perpendicular al eje x que pasa por (3, 5) es x = 3.","La recta y = 0 es el eje y."] },
+   answer:[0,1,3] }
+];
