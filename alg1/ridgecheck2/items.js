@@ -1,0 +1,57 @@
+/* Dillo Climb · Algebra I · Ridge check 2 (Day 14) · 12 items, 8 TEI types plus 2 multiple choice (the same mix as Base Camp 11-22).
+   Items 2k-1 and 2k belong to Trail marker k+5 (TM6-TM11). Each item matches Base Camp item n+10 in TEKS, question type
+   and number of steps, with new numbers and contexts, so the per-marker score compares fairly with the base score.
+   Item 9 is exponential decay and item 10 is exponential growth, as on Base Camp and the Summit.
+   Original items (c) Dillo Climb. */
+var FR = function (a, b) { return '<span class=fr><span>' + a + '</span><span>' + b + '</span></span>'; };
+var SFR = function (a, b) { return '<sup class=sf>' + FR(a, b) + '</sup>'; };
+var BC_ITEMS = [
+ { n:1, tm:6, teks:"A.5A", type:"text",
+   en:{ q:"Solve for x: 5(x − 2) + 3x = 2x + 14" }, es:{ q:"Resuelve para x: 5(x − 2) + 3x = 2x + 14" }, answer:4 },
+ { n:2, tm:6, teks:"A.5B", type:"numline",
+   en:{ q:"Graph the solution to 7 − 2x &gt; 13 on the number line. Choose an open or closed point, place it, then choose the direction of the ray." },
+   es:{ q:"Grafica la solución de 7 − 2x &gt; 13 en la recta numérica. Elige un punto abierto o cerrado, colócalo y luego elige la dirección del rayo." },
+   answer:{x:-3, closed:false, dir:"left"} },
+ { n:3, tm:7, teks:"A.2I", type:"dd_slots",
+   en:{ q:"A food truck sold 120 meals in one day. Tacos cost $3 and burritos cost $8. The truck collected $560. Let t be the number of tacos and b the number of burritos. Drag an expression into each box to complete the system. Not every tile is used." },
+   es:{ q:"Un camión de comida vendió 120 platillos en un día. Los tacos cuestan $3 y los burritos $8. El camión recaudó $560. Sea t el número de tacos y b el número de burritos. Arrastra una expresión a cada caja para completar el sistema. No se usan todas las fichas." },
+   template:[0," = 120","<br>",1," = 560"], tiles:["3t + b","t + b","8t + 3b","3t + 8b","t + 8b"], answer:[1,3] },
+ { n:4, tm:7, teks:"A.5C", type:"multipart",
+   en:{ q:"Gym A charges $60 to join plus $25 per month. Gym B charges $15 to join plus $40 per month. Let m be the number of months.", a:"Part A: Which equation can be used to find when the two gyms cost the same?", b:"Part B: After how many months do the two gyms cost the same?" },
+   es:{ q:"El gimnasio A cobra $60 de inscripción más $25 por mes. El gimnasio B cobra $15 de inscripción más $40 por mes. Sea m el número de meses.", a:"Parte A: ¿Qué ecuación sirve para saber cuándo los dos gimnasios cuestan lo mismo?", b:"Parte B: ¿Después de cuántos meses cuestan lo mismo los dos gimnasios?" },
+   opts:["60m + 25 = 15m + 40","25m + 40m = 60 + 15","60 + 25m = 15 + 40m","60 + 40m = 15 + 25m"], answer:{a:2,b:3} },
+ { n:5, tm:8, teks:"A.7A", type:"hotspot",
+   en:{ q:"The graph shows f(x) = (x + 3)<sup>2</sup> − 4. Six points are marked on the curve. Select the vertex and both zeros of f." },
+   es:{ q:"La gráfica muestra f(x) = (x + 3)<sup>2</sup> − 4. Hay seis puntos marcados en la curva. Selecciona el vértice y los dos ceros de f." },
+   fn:"(x+3)*(x+3)-4", pts:[[-5,0],[-4,-3],[-3,-4],[-2,-3],[-1,0],[0,5]], answer:[0,2,4] },
+ { n:6, tm:8, teks:"A.7C", type:"inline",
+   en:{ q:"Choose from each drop-down menu to describe how the graph of <span style=\"white-space:nowrap\">g(x) = −" + FR(1,2) + "(x − 3)<sup>2</sup></span> compares with the graph of f(x) = x<sup>2</sup>.",
+        parts:["The graph of g is ",{opts:["reflected across the x-axis","not reflected"]},", ",{opts:["vertically stretched","vertically compressed"]},", and shifted ",{opts:["3 units left","3 units right","3 units down"]},"."] },
+   es:{ q:"Elige de cada menú desplegable para describir cómo se compara la gráfica de <span style=\"white-space:nowrap\">g(x) = −" + FR(1,2) + "(x − 3)<sup>2</sup></span> con la gráfica de f(x) = x<sup>2</sup>.",
+        parts:["La gráfica de g está ",{opts:["reflejada sobre el eje x","sin reflejar"]},", ",{opts:["estirada verticalmente","comprimida verticalmente"]}," y trasladada ",{opts:["3 unidades a la izquierda","3 unidades a la derecha","3 unidades hacia abajo"]},"."] },
+   answer:[0,1,1], byIndex:true },
+ { n:7, tm:9, teks:"A.8A", type:"multi",
+   en:{ q:"Select ALL the solutions to 3x<sup>2</sup> + 5x − 2 = 0." }, es:{ q:"Selecciona TODAS las soluciones de 3x<sup>2</sup> + 5x − 2 = 0." },
+   opts:["−2","−" + FR(1,3),FR(1,3),"2","3"], answer:[0,2] },
+ { n:8, tm:9, teks:"A.6B", type:"grid",
+   en:{ q:"Match each function in vertex form with the same function in standard form. Choose one in each row." },
+   es:{ q:"Relaciona cada función en forma de vértice con la misma función en forma estándar. Elige una en cada fila." },
+   rows:["3(x − 1)<sup>2</sup> + 2","3(x + 1)<sup>2</sup> + 2","3(x − 1)<sup>2</sup> − 2"], cols:["3x<sup>2</sup> − 6x + 1","3x<sup>2</sup> − 6x + 5","3x<sup>2</sup> − 6x + 9","3x<sup>2</sup> + 6x + 5"], answer:[1,3,0] },
+ { n:9, tm:10, teks:"A.9C", type:"mc",
+   en:{ q:"A laptop is worth $1,200. Its value decreases by 20% each year. Which function gives the laptop’s value, v, after t years?" },
+   es:{ q:"Una computadora portátil vale $1,200. Su valor disminuye 20% cada año. ¿Qué función da el valor de la computadora, v, después de t años?" },
+   opts:["v = 1,200(0.20)<sup>t</sup>","v = 1,200(1.20)<sup>t</sup>","v = 1,200(0.80)<sup>t</sup>","v = 1,200 − 0.20t"], answer:2 },
+ { n:10, tm:10, teks:"A.9D", type:"multi", graph:{fn:"3*Math.pow(1.5,x)", xmin:-6, xmax:6, ymin:-2, ymax:16, label:"f(x) = 3(1.5)<sup>x</sup>"},
+   en:{ q:"The graph shows f(x) = 3(1.5)<sup>x</sup>. Select ALL the true statements.", opts:["The y-intercept is (0, 1.5).","The function is increasing.","The range is y &gt; 0.","The y-intercept is (0, 3).","The function is decreasing."] },
+   es:{ q:"La gráfica muestra f(x) = 3(1.5)<sup>x</sup>. Selecciona TODAS las afirmaciones verdaderas.", opts:["La intersección con el eje y es (0, 1.5).","La función es creciente.","El rango es y &gt; 0.","La intersección con el eje y es (0, 3).","La función es decreciente."] },
+   answer:[1,2,3] },
+ { n:11, tm:11, teks:"A.4C", type:"text",
+   en:{ q:"A line of fit for the height of a young tree, h, in feet, y years after it was planted is h = 2.5y + 6. Predict the tree’s height 14 years after it was planted, in feet." },
+   es:{ q:"Una recta de ajuste para la altura de un árbol joven, h, en pies, y años después de plantarlo es h = 2.5y + 6. Predice la altura del árbol 14 años después de plantarlo, en pies." }, answer:41 },
+ { n:12, tm:11, teks:"A.4B", type:"mc",
+   en:{ q:"In one town, months with more hot chocolate sales also have more snow shovels sold. Which statement is best supported?",
+        opts:["Buying hot chocolate causes people to buy snow shovels.","There is a negative correlation between hot chocolate sales and snow shovel sales.","There is a positive correlation, but hot chocolate sales do not cause shovel sales; cold, snowy weather likely affects both.","There is no relationship between hot chocolate sales and snow shovel sales."] },
+   es:{ q:"En un pueblo, los meses con más ventas de chocolate caliente también tienen más palas para nieve vendidas. ¿Qué afirmación está mejor respaldada?",
+        opts:["Comprar chocolate caliente hace que la gente compre palas para nieve.","Hay una correlación negativa entre las ventas de chocolate caliente y las ventas de palas para nieve.","Hay una correlación positiva, pero las ventas de chocolate caliente no causan las ventas de palas; el clima frío y con nieve probablemente afecta a ambas.","No hay relación entre las ventas de chocolate caliente y las ventas de palas para nieve."] },
+   answer:2 }
+];
