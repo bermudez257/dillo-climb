@@ -54,6 +54,21 @@
   var S = { lang: 'en', screen: 'start', id: '', i: 0, ans: {}, msg: '', msgCls: '', sendState: '', result: null };
   var app = document.getElementById('app');
   var t = function (k) { return T[S.lang][k]; };
+  // ---------- teacher locks + one try (Sheet script v8). Older Sheets ignore the a= parameter and answer known only.
+  var GATE = {
+    en: { locked: "This one isn't open yet. Your teacher will open it when it's time.",
+      done: "You already turned this one in. Only one try counts for Climb points. If you need another try, ask your teacher.",
+      extdone: "You already finished this challenge and earned its points. Great climbing!",
+      already_submitted: "This try was not saved, because you already turned this one in. Ask your teacher if you need a retake.",
+      closed: "Your teacher closed this one before it was turned in, so this try was not saved. Download your results file and give it to your teacher." },
+    es: { locked: "Esta todavía no está abierta. Tu maestro(a) la abrirá cuando sea el momento.",
+      done: "Ya entregaste esta. Solo cuenta un intento para los puntos de escalada. Si necesitas otro intento, pregúntale a tu maestro(a).",
+      extdone: "Ya terminaste este reto y ganaste sus puntos. ¡Qué buena escalada!",
+      already_submitted: "Este intento no se guardó porque ya habías entregado esta. Pregúntale a tu maestro(a) si necesitas otro intento.",
+      closed: "Tu maestro(a) cerró esta antes de que la entregaras, así que este intento no se guardó. Descarga tu archivo de resultados y dáselo a tu maestro(a)." }
+  };
+  function g(k) { return GATE[S.lang][k]; }
+
   function key() { return 'dillo-tm10-' + S.id; }
   function save() { try { localStorage.setItem(key(), JSON.stringify({ ans: S.ans, i: S.i, lang: S.lang })); } catch (e) {} }
   function el(tag, attrs, html) { var e = document.createElement(tag); if (attrs) for (var k in attrs) { if (k === 'on') { for (var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); } else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; }
@@ -89,9 +104,9 @@
       };
       if (!SERVER) { startNow(); return; }
       m.textContent = t('checking'); m.className = 'muted'; go.disabled = true;
-      fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v))
+      fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v) + '&a=' + encodeURIComponent(MARKER))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else startNow(); })
+        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = g('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = g(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
         .catch(function () { S.msg = t('idoffline'); S.msgCls = 'muted'; startNow(); });
     }
     go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
@@ -422,7 +437,7 @@
     if (!SERVER) return;
     fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'submit' }, S.result)) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { S.sendState = (j && j.ok) ? 'sent' : 'fail'; render(); })
+      .then(function (j) { S.sendState = (j && j.ok) ? 'sent' : (j && (j.error === 'already_submitted' || j.error === 'locked') ? j.error : 'fail'); render(); })
       .catch(function () { S.sendState = 'fail'; render(); });
   }
   function csv() {
@@ -432,7 +447,7 @@
   function renderResults() {
     var r = S.result, c = el('section', { 'class': 'card' });
     c.appendChild(el('h1', null, t('done')));
-    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], none: ['muted', t('practice')] }[S.sendState];
+    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', g('already_submitted')], locked: ['err', g('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
     var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_TM10_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
