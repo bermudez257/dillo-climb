@@ -1,0 +1,35 @@
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 13 (Bundle 11 / Trail marker 11) · 5 items, 5 TEI types.
+   Theme: run a regression, use it to predict, and critique the fit. Original items (c) Dillo Climb. */
+var EXT_CFG = { marker:"TM11", day:13, pass:4,
+  en:"Data and modeling: use regression models to make predictions, and decide how much to trust them.",
+  es:"Datos y modelos: usa modelos de regresión para hacer predicciones y decide cuánto confiar en ellos." };
+var BC_ITEMS = [
+ { n:1, tm:11, teks:"A.4A", type:"grid",
+   en:{ q:"Desmos gives each correlation coefficient. Describe each association. Choose one answer in each row.", cols:["Strong positive","Strong negative","Weak or none"] },
+   es:{ q:"Desmos da cada coeficiente de correlación. Describe cada asociación. Elige una respuesta en cada fila.", cols:["Positiva fuerte","Negativa fuerte","Débil o ninguna"] },
+   rows:["r = 0.95","r = −0.88","r = 0.08","r = −0.35"], cols:["Strong positive","Strong negative","Weak or none"], answer:[0,1,2,2] },
+ { n:2, tm:11, teks:"A.9E", type:"text",
+   en:{ q:"An app had 12,000 users at launch. Desmos gives the exponential regression y = 12.03(1.255)<sup>x</sup>, where y is users in thousands and x is months after launch. Predict the number of users, in thousands, at month 9. Round to the nearest whole number." },
+   es:{ q:"Una aplicación tenía 12,000 usuarios al lanzarse. Desmos da la regresión exponencial y = 12.03(1.255)<sup>x</sup>, donde y son los usuarios en miles y x son los meses después del lanzamiento. Predice el número de usuarios, en miles, en el mes 9. Redondea al número entero más cercano." },
+   answer:93 },
+ { n:3, tm:11, teks:"A.8B", type:"multipart",
+   en:{ q:"A class films a ball toss and runs a quadratic regression in Desmos: h = −13.05t<sup>2</sup> + 37.14t + 5.40, where h is height in feet and t is seconds.",
+        a:"Part A: What does 5.40 represent?", b:"Part B: Predict the height of the ball at t = 2 seconds, to the nearest foot.",
+        opts:["The height of the ball when it is thrown","The greatest height of the ball","The time the ball is in the air","The speed of the ball"] },
+   es:{ q:"Una clase graba el lanzamiento de una pelota y hace una regresión cuadrática en Desmos: h = −13.05t<sup>2</sup> + 37.14t + 5.40, donde h es la altura en pies y t son segundos.",
+        a:"Parte A: ¿Qué representa 5.40?", b:"Parte B: Predice la altura de la pelota en t = 2 segundos, al pie más cercano.",
+        opts:["La altura de la pelota cuando se lanza","La mayor altura de la pelota","El tiempo que la pelota está en el aire","La velocidad de la pelota"] },
+   opts:["start","max","time","speed"], answer:{a:0,b:27} },
+ { n:4, tm:11, teks:"A.4B", type:"multi",
+   en:{ q:"A class collects data on hours of sleep and video game scores. Desmos gives r = 0.62. Select ALL the reasonable statements.",
+        opts:["The association is positive and moderate.","The data prove that more sleep causes higher scores.","Another variable, like practice time, might affect both.","A linear model will predict every score exactly.","Collecting more data would make the model more trustworthy."] },
+   es:{ q:"Una clase recoge datos de horas de sueño y puntajes en un videojuego. Desmos da r = 0.62. Selecciona TODAS las afirmaciones razonables.",
+        opts:["La asociación es positiva y moderada.","Los datos prueban que dormir más causa puntajes más altos.","Otra variable, como el tiempo de práctica, podría afectar a ambos.","Un modelo lineal predecirá cada puntaje exactamente.","Recoger más datos haría el modelo más confiable."] },
+   answer:[0,2,4] },
+ { n:5, tm:11, teks:"A.4C", type:"inline",
+   en:{ q:"A line of fit y = 2.5x + 10 was made from data with x-values from 1 to 12. Jada uses it to predict y when x = 40. Choose from each drop-down menu.",
+        parts:["Her prediction is ",{opts:["an extrapolation","an interpolation"]},", so it is ",{opts:["less","more"]}," reliable than a prediction for x = 6."] },
+   es:{ q:"Una recta de ajuste y = 2.5x + 10 se hizo con datos con valores de x de 1 a 12. Jada la usa para predecir y cuando x = 40. Elige de cada menú desplegable.",
+        parts:["Su predicción es ",{opts:["una extrapolación","una interpolación"]},", así que es ",{opts:["menos","más"]}," confiable que una predicción para x = 6."] },
+   answer:[0,0], byIndex:true }
+];
