@@ -1,6 +1,7 @@
 /* Dillo Climb · Base Camp runner. No accounts: the student types the ID their teacher gave them.
    Class link: index.html?s=<teacher's Apps Script web app URL>&t=<optional class label>
-   Without ?s= the page runs in practice mode and the student can only download a results file. */
+   Without ?s= the page runs in practice mode: the score shows on screen and nothing is saved.
+   The results-file button appears only when sending to the Sheet fails (emergency backup; Mayra, Dec 18). */
 (function () {
   var P = new URLSearchParams(location.search);
   var SERVER = P.get('s') || '';
@@ -14,7 +15,7 @@
     en: { sub: "Algebra I · Base Camp", welcome: "Welcome to Base Camp", intro: "This is where your climb starts. Answer all 22 questions as well as you can. Your results set your starting point for each day of the review, so there is no grade, just your trail map.",
       idl: "Type the student ID your teacher gave you", start: "Start Base Camp", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
       idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take Base Camp and download your results file at the end.",
-      practice: "Practice mode: this link isn't connected to a teacher's Sheet. At the end you'll download a results file to give your teacher.",
+      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will see your score at the end, but it won't be saved.",
       resume: "Welcome back! Your answers so far were saved on this device.", you: "Student ID", q: "Question", of: "of", tm: "Trail marker",
       back: "Back", next: "Next", review: "Review and submit", reset: "Clear", type: "Your answer", how: "How it works: ",
       rvh: "Ready to submit?", rvall: "You answered all 22 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit Base Camp", keep: "Keep working",
@@ -26,7 +27,7 @@
     es: { sub: "Álgebra I · Campamento base", welcome: "Bienvenido al Campamento base", intro: "Aquí empieza tu escalada. Contesta las 22 preguntas lo mejor que puedas. Tus resultados marcan tu punto de partida para cada día del repaso. No es una calificación: es tu mapa del sendero.",
       idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar el Campamento base", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
       idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer el Campamento base y descargar tu archivo de resultados al final.",
-      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Al final descargarás un archivo de resultados para dárselo a tu maestro(a).",
+      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Al final verás tu puntaje, pero no se guardará.",
       resume: "¡Bienvenido de nuevo! Tus respuestas se guardaron en este dispositivo.", you: "Número de estudiante", q: "Pregunta", of: "de", tm: "Marca del sendero",
       back: "Atrás", next: "Siguiente", review: "Revisar y entregar", reset: "Borrar", type: "Tu respuesta", how: "Cómo funciona: ",
       rvh: "¿Listo para entregar?", rvall: "Contestaste las 22 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar el Campamento base", keep: "Seguir trabajando",
@@ -433,9 +434,9 @@
     c.appendChild(el('h1', null, t('done')));
     var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
-    var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
+    var dl = el('button', { 'class': 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_BaseCamp_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
-    c.appendChild(dl);
+    if (S.sendState === 'fail') c.appendChild(dl); // backup only when sending fails
     var total = r.items.reduce(function (s, x) { return s + x; }, 0);
     c.appendChild(el('h2', { style: 'margin-top:22px' }, t('resh')));
     c.appendChild(el('div', null, '<span class="muted">' + t('overall') + '</span><div class="big">' + Math.round(total / 22 * 100) + '%</div>'));
