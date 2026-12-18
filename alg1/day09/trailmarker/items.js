@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Trail marker 7 (Day 9) · 4 items, 4 TEI types.
+/* Dillo Climb · Algebra I · Day 9 Trail marker · 4 items, 4 TEI types.
    Bundle 7: A.2I and A.5C (readiness), A.3F, A.3G. Original items (c) Dillo Climb. */
 var BC_ITEMS = [
  { n:1, tm:7, teks:"A.2I", type:"dd_slots",

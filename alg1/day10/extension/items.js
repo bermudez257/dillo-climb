@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 10 (Bundle 8 / Trail marker 8) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 10 (Bundle 8 / Day 10 Trail marker) · 5 items, 5 TEI types.
    Theme: build the arch. Write rules from moves, compare widths and model real parabolas. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM8", day:10, pass:4,
   en:"Quadratic graphs: write rules from moves, compare stretches and model arches and launches.",

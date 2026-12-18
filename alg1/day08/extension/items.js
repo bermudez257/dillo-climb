@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 8 (Bundle 6 / Trail marker 6) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 8 (Bundle 6 / Day 8 Trail marker) · 5 items, 5 TEI types.
    Theme: build and solve equations and inequalities: one, no or infinitely many solutions. Original items (c) Dillo Climb. */
 var FR = function (a, b) { return '<span class=fr><span>' + a + '</span><span>' + b + '</span></span>'; };
 var EXT_CFG = { marker:"TM6", day:8, pass:4,

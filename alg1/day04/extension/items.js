@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 4 (Bundle 3 / Trail marker 3) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 4 (Bundle 3 / Day 4 Trail marker) · 5 items, 5 TEI types.
    Original items (c) Dillo Climb. EXT_CFG drives app.js; copy this file's shape for later days. */
 var EXT_CFG = { marker:"TM3", day:4, pass:4,
   en:"Functions, slope and rate of change: compare rates in a table, an equation and a story, then write the story.",

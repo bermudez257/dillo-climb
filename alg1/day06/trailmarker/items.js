@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Trail marker 5 (Day 6) · 4 items, 4 TEI types.
+/* Dillo Climb · Algebra I · Day 6 Trail marker · 4 items, 4 TEI types.
    Bundle 5: A.2C and A.2A (readiness), A.2E/A.2F, A.2B. Original items (c) Dillo Climb. */
 var TBL5 = '<table style="border-collapse:collapse;margin:8px 0;font-size:17px"><tr><th style="border:2px solid #1c2541;padding:4px 14px;background:#f5ebd7">x</th><td style="border:2px solid #1c2541;padding:4px 14px">1</td><td style="border:2px solid #1c2541;padding:4px 14px">3</td><td style="border:2px solid #1c2541;padding:4px 14px">5</td><td style="border:2px solid #1c2541;padding:4px 14px">7</td></tr><tr><th style="border:2px solid #1c2541;padding:4px 14px;background:#f5ebd7">y</th><td style="border:2px solid #1c2541;padding:4px 14px">4</td><td style="border:2px solid #1c2541;padding:4px 14px">10</td><td style="border:2px solid #1c2541;padding:4px 14px">16</td><td style="border:2px solid #1c2541;padding:4px 14px">22</td></tr></table>';
 var BC_ITEMS = [

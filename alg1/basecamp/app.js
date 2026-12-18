@@ -59,15 +59,17 @@
     en: { locked: "This one isn't open yet. Your teacher will open it when it's time.",
       done: "You already turned this one in. Only one try counts for Climb points. If you need another try, ask your teacher.",
       extdone: "You already finished this challenge and earned its points. Great climbing!",
+      offline: "Couldn't reach your teacher's Sheet, so this can't start yet. Check your internet and try again, or ask your teacher.",
       already_submitted: "This try was not saved, because you already turned this one in. Ask your teacher if you need a retake.",
       closed: "Your teacher closed this one before it was turned in, so this try was not saved. Download your results file and give it to your teacher." },
     es: { locked: "Esta todavía no está abierta. Tu maestro(a) la abrirá cuando sea el momento.",
       done: "Ya entregaste esta. Solo cuenta un intento para los puntos de escalada. Si necesitas otro intento, pregúntale a tu maestro(a).",
       extdone: "Ya terminaste este reto y ganaste sus puntos. ¡Qué buena escalada!",
+      offline: "No se pudo conectar con la hoja de tu maestro(a), así que todavía no puedes empezar. Revisa tu conexión a internet e intenta otra vez, o pregúntale a tu maestro(a).",
       already_submitted: "Este intento no se guardó porque ya habías entregado esta. Pregúntale a tu maestro(a) si necesitas otro intento.",
       closed: "Tu maestro(a) cerró esta antes de que la entregaras, así que este intento no se guardó. Descarga tu archivo de resultados y dáselo a tu maestro(a)." }
   };
-  function g(k) { return GATE[S.lang][k]; }
+  function gateMsg(k) { return GATE[S.lang][k]; }
 
   function key() { return 'dillo-bc-' + S.id; }
   function save() { try { localStorage.setItem(key(), JSON.stringify({ ans: S.ans, i: S.i, lang: S.lang })); } catch (e) {} }
@@ -108,8 +110,8 @@
       m.textContent = t('checking'); m.className = 'muted'; go.disabled = true;
       fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v) + '&a=' + encodeURIComponent('BASECAMP'))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = g('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = g(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
-        .catch(function () { S.msg = t('idoffline'); S.msgCls = 'muted'; startNow(); });
+        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = gateMsg('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = gateMsg(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
+        .catch(function () { S.msg = gateMsg('offline'); S.msgCls = 'err'; render(); }); // locked unless the Sheet says open (Mayra, Dec 18)
     }
     go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
     app.appendChild(c); inp.focus();
@@ -429,7 +431,7 @@
   function renderResults() {
     var r = S.result, c = el('section', { 'class': 'card' });
     c.appendChild(el('h1', null, t('done')));
-    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', g('already_submitted')], locked: ['err', g('closed')], none: ['muted', t('practice')] }[S.sendState];
+    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
     var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_BaseCamp_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
@@ -439,7 +441,7 @@
     c.appendChild(el('div', null, '<span class="muted">' + t('overall') + '</span><div class="big">' + Math.round(total / 22 * 100) + '%</div>'));
     var tb = el('table', { 'class': 'res' }); tb.appendChild(el('tr', null, '<th scope="col">' + t('marker') + '</th><th scope="col">' + t('lvl') + '</th>'));
     for (var k = 0; k < 11; k++) { var pts = r.items[2 * k] + r.items[2 * k + 1];
-      tb.appendChild(el('tr', null, '<td><b>' + (S.lang === 'es' ? 'MS ' : 'TM ') + (k + 1) + '</b> · ' + TM_NAMES[S.lang][k] + '</td><td><span class="pill l' + pts + '">' + t('levels')[pts] + '</span></td>')); }
+      tb.appendChild(el('tr', null, '<td><b>' + (S.lang === 'es' ? 'Día ' : 'Day ') + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13][k] + '</b> · ' + TM_NAMES[S.lang][k] + '</td><td><span class="pill l' + pts + '">' + t('levels')[pts] + '</span></td>')); }
     c.appendChild(tb); c.appendChild(el('p', { 'class': 'muted' }, t('resnote')));
     app.appendChild(c);
     if (S.sendState === 'sent') { try { localStorage.removeItem(key()); } catch (e) {} }

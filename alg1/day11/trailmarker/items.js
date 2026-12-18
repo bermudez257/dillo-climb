@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Trail marker 9 (Day 11) · 4 items, 4 TEI types.
+/* Dillo Climb · Algebra I · Day 11 Trail marker · 4 items, 4 TEI types.
    Bundle 9: A.8A (readiness), A.6B, A.6C. Items 1-2 match Base camp items 17-18 (TEKS and type). Original items (c) Dillo Climb. */
 var FR = function (a, b) { return '<span class=fr><span>' + a + '</span><span>' + b + '</span></span>'; };
 var BC_ITEMS = [

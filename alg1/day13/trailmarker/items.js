@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Trail marker 11 (Day 13, Desmos data day) · 4 items, 4 TEI types.
+/* Dillo Climb · Algebra I · Day 13 Trail marker (Desmos data day) · 4 items, 4 TEI types.
    Bundle 11 (all supporting): A.4C, A.4B, A.4A, A.8B/A.9E. Items 1-2 match Base camp items 21 (A.4C prediction) and 22 (A.4B). Original items (c) Dillo Climb. */
 var BC_ITEMS = [
  { n:1, tm:11, teks:"A.4C", type:"text",

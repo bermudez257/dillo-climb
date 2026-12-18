@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 3 (Bundle 2 / Trail marker 2) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 3 (Bundle 2 / Day 3 Trail marker) · 5 items, 5 TEI types.
    Original items (c) Dillo Climb. EXT_CFG drives app.js; copy this file's shape for later days. */
 var EXT_CFG = { marker:"TM2", day:3, pass:4,
   en:"Factoring and literal equations: find the mistakes, then build trinomials that factor.",

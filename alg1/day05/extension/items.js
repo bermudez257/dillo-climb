@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 5 (Bundle 4 / Trail marker 4) · 5 items, 4 TEI types (2 graphing tools).
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 5 (Bundle 4 / Day 5 Trail marker) · 5 items, 4 TEI types (2 graphing tools).
    Theme: constraint challenge, build graphs that meet a list of conditions. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM4", day:5, pass:4,
   en:"Graphing lines and inequalities: build graphs that meet a list of constraints, like a Desmos challenge.",

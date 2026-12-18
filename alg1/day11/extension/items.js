@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 11 (Bundle 9 / Trail marker 9) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 11 (Bundle 9 / Day 11 Trail marker) · 5 items, 5 TEI types.
    Theme: choose the most efficient method, and write quadratics from their solutions. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM9", day:11, pass:4,
   en:"Solving and writing quadratics: choose the most efficient method for each equation, and explain why.",
