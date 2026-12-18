@@ -1,4 +1,4 @@
-/* Trail marker 7 · Trail Junction · systems of linear equations. (c) Dillo Climb */
+/* Day 9 Trail marker · Trail Junction · systems of linear equations. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 function ln(m,b){ return 'y = '+SB.poly([m,b],['x','']).replace(/^0$/,'0'); }

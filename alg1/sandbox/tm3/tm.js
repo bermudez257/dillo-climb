@@ -1,4 +1,4 @@
-/* Trail marker 3 · Slope Pass · functions, slope and rate of change. (c) Dillo Climb */
+/* Day 4 Trail marker · Slope Pass · functions, slope and rate of change. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 function model(el){

@@ -1,4 +1,4 @@
-/* Trail marker 11 · Data Lookout · data and modeling with technology. (c) Dillo Climb */
+/* Day 13 Trail marker · Data Lookout · data and modeling with technology. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn;
 var DESMOS='https://www.desmos.com/testing/texas/graphing';

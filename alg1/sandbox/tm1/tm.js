@@ -1,4 +1,4 @@
-/* Trail marker 1 · Power Pass · exponents, radicals and polynomials. (c) Dillo Climb */
+/* Day 2 Trail marker · Power Pass · exponents, radicals and polynomials. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n;
 function expander(el){

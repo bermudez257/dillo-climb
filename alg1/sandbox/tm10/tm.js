@@ -1,4 +1,4 @@
-/* Trail marker 10 · Growth Gulch · exponential functions and sequences. (c) Dillo Climb */
+/* Day 12 Trail marker · Growth Gulch · exponential functions and sequences. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn;
 function r2(v){ return Math.round(v*100)/100; }
