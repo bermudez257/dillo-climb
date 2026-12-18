@@ -93,7 +93,9 @@
   document.getElementById('lang-en').onclick = function () { setLang('en'); };
   document.getElementById('lang-es').onclick = function () { setLang('es'); };
 
-  function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); }
+  function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); idBar(); }
+  // The student's ID stays on screen after the start screen (questions, review, results), so the teacher can check it at a glance.
+  function idBar() { if (!S.id || S.screen === 'start') return; app.insertBefore(el('div', { 'class': 'idbar', role: 'note' }, '<span>' + t('you') + '</span> <b>' + S.id + '</b>'), app.firstChild); }
 
   // ---------- start
   function renderStart() {
@@ -151,7 +153,7 @@
     if (S.msg) { c.appendChild(el('p', { 'class': S.msgCls || 'ok', role: 'status' }, S.msg)); S.msg = ''; S.msgCls = ''; }
     var h = el('div', { 'class': 'qhead' });
     h.appendChild(el('div', { 'class': 'qnum' }, t('q') + ' ' + it.n + ' ' + t('of') + ' ' + N));
-    h.appendChild(el('div', null, '<span class="chip">' + ty[0] + '</span> <span class="muted">' + t('you') + ': ' + S.id + '</span>'));
+    h.appendChild(el('div', null, '<span class="chip">' + ty[0] + '</span>'));
     c.appendChild(h);
     c.appendChild(el('div', { 'class': 'tip' }, '<b>' + t('how') + '</b>' + ty[1]));
     var body = el('div');

@@ -75,3 +75,6 @@ sup.sf{font-size:70%;vertical-align:baseline;line-height:1}
 sup.sf .fr{vertical-align:1.5em;margin:0 0 0 .04em}
 /* result labels are not buttons */
 .res .pill{background:none;border:0;padding:0;border-radius:0;cursor:default}.res .pill.l2{color:#2f5a2c}.res .pill.l0{color:#a1300b}
+
+/* student ID bar (always visible after the start screen) */
+.idbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;width:max-content;margin:0 0 10px auto;background:#1c2541;color:#fff;border-radius:999px;padding:5px 14px;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.2)}.idbar b{font-family:Fredoka,Arial,sans-serif;font-size:18px;letter-spacing:.5px;color:#f5ebd7}
