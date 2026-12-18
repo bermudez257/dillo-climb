@@ -61,11 +61,13 @@
     en: { locked: "This one isn't open yet. Your teacher will open it when it's time.",
       done: "You already turned this one in. Only one try counts for Climb points. If you need another try, ask your teacher.",
       extdone: "You already finished this challenge and earned its points. Great climbing!",
+      offline: "Couldn't reach your teacher's Sheet, so this can't start yet. Check your internet and try again, or ask your teacher.",
       already_submitted: "This try was not saved, because you already turned this one in. Ask your teacher if you need a retake.",
       closed: "Your teacher closed this one before it was turned in, so this try was not saved. Download your results file and give it to your teacher." },
     es: { locked: "Esta todavía no está abierta. Tu maestro(a) la abrirá cuando sea el momento.",
       done: "Ya entregaste esta. Solo cuenta un intento para los puntos de escalada. Si necesitas otro intento, pregúntale a tu maestro(a).",
       extdone: "Ya terminaste este reto y ganaste sus puntos. ¡Qué buena escalada!",
+      offline: "No se pudo conectar con la hoja de tu maestro(a), así que todavía no puedes empezar. Revisa tu conexión a internet e intenta otra vez, o pregúntale a tu maestro(a).",
       already_submitted: "Este intento no se guardó porque ya habías entregado esta. Pregúntale a tu maestro(a) si necesitas otro intento.",
       closed: "Tu maestro(a) cerró esta antes de que la entregaras, así que este intento no se guardó. Descarga tu archivo de resultados y dáselo a tu maestro(a)." }
   };
@@ -111,7 +113,7 @@
       fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v) + '&a=' + encodeURIComponent('SUMMIT'))
         .then(function (r) { return r.json(); })
         .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = gateMsg('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = gateMsg(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
-        .catch(function () { S.msg = t('idoffline'); S.msgCls = 'muted'; startNow(); });
+        .catch(function () { S.msg = gateMsg('offline'); S.msgCls = 'err'; render(); }); // locked unless the Sheet says open (Mayra, Dec 18)
     }
     go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
     app.appendChild(c); inp.focus();
