@@ -14,7 +14,7 @@ function draw(){
    '<div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+!es+'">English</button> <button data-l="es" aria-pressed="'+es+'">Español</button></div></header><main>'+
    '<section class="card hero"><img src="img/cumbre-climbing.png" alt=""><div><h1>'+(es?'Prácticas guiadas':'Reteach sandboxes')+'</h1><p>'+(es?'Escoge la Marca del sendero que quieres practicar. Cada práctica tiene un modelo para explorar, un ejemplo resuelto, problemas con pistas y una prueba de preparación.':'Pick the Trail marker you want to practice. Each sandbox has a model to explore, a worked example, problems with hints and a ready check.')+'</p>'+
    '<div class="note">'+(es?'Solo práctica. No hay puntos y no se envía nada a tu maestro.':'Practice only. No points, and nothing is sent to your teacher.')+'</div></div></section><div class="hub">'+
-   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero ':'Trail marker ')+c.tm+' · '+(es?'Día ':'Day ')+c.day+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
+   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero del Día '+c.day:'Day '+c.day+' Trail marker')+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
    '</div><div class="foot">'+(es?'Dillo Climb · Álgebra I · ejercicios originales':'Dillo Climb · Algebra I · original practice items')+'</div></main>';
   document.getElementById('app').innerHTML=h;
   document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try{localStorage.setItem('dillo-lang',L);}catch(e){} draw(); }; });

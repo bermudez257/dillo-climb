@@ -1,4 +1,4 @@
-/* Trail marker 9 · Root Rapids · solving and writing quadratic equations. (c) Dillo Climb */
+/* Day 11 Trail marker · Root Rapids · solving and writing quadratic equations. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 function q(a,b,c){ return SB.poly([a,b,c],['x^2','x','']); }

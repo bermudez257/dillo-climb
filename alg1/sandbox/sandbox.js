@@ -110,6 +110,8 @@ SB.Q = P2;
 /* ---------- page ---------- */
 var CFG, state = { tab: 'play', seed: 0, solved: 0 };
 function key(){ return 'dillo-sandbox-tm'+CFG.tm; }
+/* Trail markers are named by their day ("Day 4 Trail marker" / "Marca del sendero del Día 4"); CFG.tm stays the hidden code. */
+function tmName(){ return L==='es' ? 'Marca del sendero del Día '+CFG.day : 'Day '+CFG.day+' Trail marker'; }
 function load(){ try { var s=JSON.parse(localStorage.getItem(key())||'{}'); state.solved=s.solved||0; } catch(e){} }
 function save(){ try { localStorage.setItem(key(), JSON.stringify({solved:state.solved})); } catch(e){} }
 var UI = {
@@ -140,12 +142,12 @@ SB.UI = UI;
 SB.page = function(cfg){ CFG=cfg; SB._cfg=cfg; load(); state.seed = Math.floor(Math.random()*1e9); render(); };
 function render(){
   document.documentElement.lang = L;
-  document.title = 'Dillo Climb · '+T(UI.title)+' · '+T(UI.tm)+' '+CFG.tm;
+  document.title = 'Dillo Climb · '+T(UI.title)+' · '+tmName();
   var app=document.getElementById('app');
   var h='';
   h+='<header class="top"><div class="brand"><img src="../img/logo.png" alt="" height="44"><div><div class="bt">Dillo Climb</div><div class="bs">'+T({en:'Algebra I',es:'Álgebra I'})+' · '+T(UI.title)+'</div></div></div>';
   h+='<div class="row"><a class="btn sm" href="../">'+T(UI.back)+'</a><div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+(L==='en')+'">English</button> <button data-l="es" aria-pressed="'+(L==='es')+'">Español</button></div></div></header>';
-  h+='<main><section class="card hero"><img src="../img/'+(CFG.img||'cumbre-thinking')+'.png" alt=""><div><div class="kick">'+T(UI.tm)+' '+CFG.tm+' · '+T(UI.day)+' '+CFG.day+' · '+T(CFG.trail)+'</div><h1>'+T(CFG.topic)+'</h1><div class="note">'+T(UI.note)+'</div></div></section>';
+  h+='<main><section class="card hero"><img src="../img/'+(CFG.img||'cumbre-thinking')+'.png" alt=""><div><div class="kick">'+tmName()+' · '+T(CFG.trail)+'</div><h1>'+T(CFG.topic)+'</h1><div class="note">'+T(UI.note)+'</div></div></section>';
   h+='<details class="card" open><summary><h2 style="display:inline">'+T(UI.strat)+': <span style="color:#c2410c">'+T(CFG.strategy.name)+'</span></h2></summary><ol class="strat">'+CFG.strategy.steps.map(function(s){return '<li>'+M(T(s))+'</li>';}).join('')+'</ol>';
   h+='<div class="watch"><h3>'+T(UI.watch)+'</h3><ul>'+CFG.watch.map(function(s){return '<li>'+M(T(s))+'</li>';}).join('')+'</ul></div></details>';
   h+='<section class="card"><div class="tabs" role="tablist">'+UI.tabs.map(function(t,i){ var id=['play','watch','turn','ready'][i]; return '<button role="tab" data-tab="'+id+'" aria-selected="'+(state.tab===id)+'"><span class="n">'+(i+1)+'</span>'+T(t)+'</button>'; }).join('')+'</div><div id="pane"></div></section>';
@@ -238,7 +240,7 @@ function readyCheck(p){
     function next(){
       if (k>=3){
         var ok=score===3, d=new Date();
-        p.innerHTML = ok ? '<div class="ready"><img src="../img/cumbre-celebrating.png" alt=""><div class="score">3 '+T(UI.of)+' 3</div><h2>'+T(UI.ready)+'</h2><p>'+T(UI.readySub)+'</p><p class="muted">'+T(UI.tm)+' '+CFG.tm+' · '+d.toLocaleString(L==='es'?'es-US':'en-US')+'</p></div>'
+        p.innerHTML = ok ? '<div class="ready"><img src="../img/cumbre-celebrating.png" alt=""><div class="score">3 '+T(UI.of)+' 3</div><h2>'+T(UI.ready)+'</h2><p>'+T(UI.readySub)+'</p><p class="muted">'+tmName()+' · '+d.toLocaleString(L==='es'?'es-US':'en-US')+'</p></div>'
           : '<div class="notyet"><div class="score">'+score+' '+T(UI.of)+' 3</div><p>'+T(UI.notReady)+'</p><button class="btn pri" id="ra">'+T(UI.again)+'</button></div>';
         var ra=document.getElementById('ra'); if(ra) ra.onclick=function(){ readyCheck(p); };
         return;

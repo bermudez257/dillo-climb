@@ -1,4 +1,4 @@
-/* Trail marker 8 · Parabola Arch · quadratic graphs, attributes and transformations. (c) Dillo Climb */
+/* Day 10 Trail marker · Parabola Arch · quadratic graphs, attributes and transformations. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 function vf(a,h,k){ var A = a===1?'':(a===-1?'−':(Number.isInteger(a)?n(a):(a<0?'−':'')+'[['+Math.abs(a*2)+'~2]]'));

@@ -1,4 +1,4 @@
-/* Trail marker 4 · Boundary Bluff · graphing lines and inequalities. (c) Dillo Climb */
+/* Day 5 Trail marker · Boundary Bluff · graphing lines and inequalities. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 var SYM={lt:'&lt;',le:'≤',gt:'&gt;',ge:'≥'};

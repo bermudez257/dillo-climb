@@ -1,4 +1,4 @@
-/* Trail marker 2 · Factor Canyon · factoring and literal equations. (c) Dillo Climb */
+/* Day 3 Trail marker · Factor Canyon · factoring and literal equations. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n;
 function sgn(v){ return (v<0?' − ':' + ')+Math.abs(v); }

@@ -1,4 +1,4 @@
-/* Trail marker 5 · Equation Mesa · writing linear equations; domain and range. (c) Dillo Climb */
+/* Day 6 Trail marker · Equation Mesa · writing linear equations; domain and range. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 function lin(mp,mq,b){ /* slope mp/mq, intercept b -> markup */

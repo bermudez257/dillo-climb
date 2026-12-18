@@ -1,4 +1,4 @@
-/* Trail marker 6 · Balance Rock · solving linear equations and inequalities. (c) Dillo Climb */
+/* Day 8 Trail marker · Balance Rock · solving linear equations and inequalities. (c) Dillo Climb */
 (function(){
 var T=SB.T, M=SB.M, n=SB.n, pn=SB.pn, F=SB.frac;
 function side(a,b){ var s=SB.poly([a,b],['x','']); return s; }
