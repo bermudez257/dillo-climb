@@ -7,6 +7,8 @@
 (function () {
   var P = new URLSearchParams(location.search);
   var SERVER = P.get('s') || '';
+  var PREVIEW = P.get('preview') === '1'; // teacher preview (dashboard link): no ID, nothing sent, no student's try used
+  if (PREVIEW) SERVER = '';
   var CLASS = P.get('t') || '';
   var FORM = 'summit', DAY = 15, N = BC_ITEMS.length, NM = 11;
   var TM_NAMES = {
@@ -73,6 +75,7 @@
       closed: "Tu maestro(a) cerró esta antes de que la entregaras, así que este intento no se guardó. Descarga tu archivo de resultados y dáselo a tu maestro(a)." }
   };
   function gateMsg(k) { return GATE[S.lang][k]; }
+  function pvMsg() { return S.lang === 'es' ? '<b>Vista previa del maestro</b> · no se envía nada a tu hoja y no se usa el intento de ningún estudiante.' : '<b>Teacher preview</b> · nothing is sent to your Sheet and no student\u2019s try is used.'; }
 
   function key() { return 'dillo-sum-' + S.id; }
   function save() { try { localStorage.setItem(key(), JSON.stringify({ ans: S.ans, i: S.i, lang: S.lang })); } catch (e) {} }
@@ -87,22 +90,23 @@
 
   function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); idBar(); }
   // The student's ID stays on screen after the start screen (questions, review, results), so the teacher can check it at a glance.
-  function idBar() { if (!S.id || S.screen === 'start') return; app.insertBefore(el('div', { 'class': 'idbar', role: 'note' }, '<span>' + t('you') + '</span> <b>' + S.id + '</b>'), app.firstChild); }
+  function idBar() { if (PREVIEW) { app.insertBefore(el('div', { 'class': 'idbar', role: 'note', style: 'background:#f28a2e;color:#1c2541' }, pvMsg()), app.firstChild); return; } if (!S.id || S.screen === 'start') return; app.insertBefore(el('div', { 'class': 'idbar', role: 'note' }, '<span>' + t('you') + '</span> <b>' + S.id + '</b>'), app.firstChild); }
 
   // ---------- start
   function renderStart() {
     var c = el('section', { 'class': 'card' });
     c.appendChild(el('h1', null, t('welcome')));
     c.appendChild(el('p', null, t('intro')));
-    if (!SERVER) c.appendChild(el('p', { 'class': 'muted' }, t('practice')));
+    if (!SERVER && !PREVIEW) c.appendChild(el('p', { 'class': 'muted' }, t('practice')));
     var lab = el('label', { 'for': 'sid' }, t('idl')); c.appendChild(lab);
     var row = el('div', { 'class': 'row' });
     var inp = el('input', { id: 'sid', 'class': 'idin', inputmode: 'numeric', autocomplete: 'off', value: S.id });
     var go = el('button', { 'class': 'btn pri', type: 'button' }, t('start'));
     row.appendChild(inp); row.appendChild(go); c.appendChild(row);
+    if (PREVIEW) { lab.style.display = 'none'; inp.style.display = 'none'; }
     var m = el('p', { 'class': S.msgCls || 'muted', role: 'status' }, S.msg || ''); c.appendChild(m);
     function begin() {
-      var v = inp.value.trim();
+      var v = PREVIEW ? '0' : inp.value.trim();
       if (!/^\d{1,12}$/.test(v)) { S.msg = t('idbad'); S.msgCls = 'err'; render(); return; }
       S.id = v;
       var startNow = function () {
