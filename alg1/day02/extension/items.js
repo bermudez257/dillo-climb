@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 2 (Bundle 1 / Trail marker 1) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 2 (Bundle 1 / Day 2 Trail marker) · 5 items, 5 TEI types.
    Original items (c) Dillo Climb. EXT_CFG drives app.js; copy this file's shape for later days. */
 var EXT_CFG = { marker:"TM1", day:2, pass:4,
   en:"Exponents, radicals and polynomials: find the mistakes, then build your own.",

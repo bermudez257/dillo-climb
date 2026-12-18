@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 12 (Bundle 10 / Trail marker 10) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 12 (Bundle 10 / Day 12 Trail marker) · 5 items, 5 TEI types.
    Theme: linear vs. exponential, which model fits and when they cross. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM10", day:12, pass:4,
   en:"Exponential functions and sequences: decide whether a linear or exponential model fits, and find when one passes the other.",

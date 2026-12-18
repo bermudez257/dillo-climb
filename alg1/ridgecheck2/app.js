@@ -11,7 +11,7 @@
     es: ["Exponentes, radicales y polinomios","Factorización y ecuaciones literales","Funciones, pendiente y razón de cambio","Graficar rectas y desigualdades","Escribir ecuaciones lineales; dominio y rango","Resolver ecuaciones y desigualdades","Sistemas de ecuaciones","Gráficas cuadráticas y transformaciones","Resolver y escribir ecuaciones cuadráticas","Funciones exponenciales y sucesiones","Datos y modelos"]
   };
   var T = {
-    en: { sub: "Algebra I · Day 14 · Ridge check 2", welcome: "Ridge check 2", intro: "Back on the ridge, higher this time! This checkpoint covers Trail markers 6 to 11, two questions for each. Answer all 12 questions. You will see your score and your level on each Trail marker right away. Copy your score onto your goal sheet in the Ridge check 2 row.",
+    en: { sub: "Algebra I · Day 14 · Ridge check 2", welcome: "Ridge check 2", intro: "Back on the ridge, higher this time! This checkpoint covers the Trail markers for Days 8 to 13, two questions for each. Answer all 12 questions. You will see your score and your level on each Trail marker right away. Copy your score onto your goal sheet in the Ridge check 2 row.",
       idl: "Type the student ID your teacher gave you", start: "Start Ridge check 2", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
       idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take the Ridge check and download your results file at the end.",
       practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will still see your score, and you can download a results file for your teacher.",
@@ -23,7 +23,7 @@
       resnote: "Write your overall score in the Score box of the Ridge check 2 row on your goal sheet. Compare each Trail marker level with your Base camp level: every Trail marker where you climbed higher earns growth points.", done: "You're done!",
       solid: "Solid line", dashed: "Dashed line", shade: "Click a side of the line to shade it.", plot: "Click the grid to plot a point. Click a point again to remove it.",
       open: "Open point", closed: "Closed point", left: "Ray to the left", rgt: "Ray to the right", place: "Click the number line to place your point.", pool: "Tiles", partA: "Part A", partB: "Part B", choose: "Choose…", right: "Correct", again: "✗ Not this time", pts: "Climb points so far:", pts2: "(5 for finishing + 1 per correct). Your teacher's Sheet adds growth and mastery points for each Trail marker.", lvlh: "Your level on each Trail marker", q2: "Questions" },
-    es: { sub: "Álgebra I · Día 14 · Revisión en la cresta 2", welcome: "Revisión en la cresta 2", intro: "¡De vuelta en la cresta, ahora más alto! Esta revisión cubre las Marcas del sendero 6 a 11, dos preguntas de cada una. Contesta las 12 preguntas. Verás enseguida tu puntaje y tu nivel en cada Marca del sendero. Copia tu puntaje en tu hoja de metas, en la fila de la Revisión en la cresta 2.",
+    es: { sub: "Álgebra I · Día 14 · Revisión en la cresta 2", welcome: "Revisión en la cresta 2", intro: "¡De vuelta en la cresta, ahora más alto! Esta revisión cubre las Marcas del sendero de los días 8 a 13, dos preguntas de cada una. Contesta las 12 preguntas. Verás enseguida tu puntaje y tu nivel en cada Marca del sendero. Copia tu puntaje en tu hoja de metas, en la fila de la Revisión en la cresta 2.",
       idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Revisión en la cresta 2", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
       idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer la Revisión en la cresta y descargar tu archivo de resultados al final.",
       practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Igual verás tu puntaje y podrás descargar un archivo de resultados para tu maestro(a).",
@@ -67,7 +67,7 @@
       already_submitted: "Este intento no se guardó porque ya habías entregado esta. Pregúntale a tu maestro(a) si necesitas otro intento.",
       closed: "Tu maestro(a) cerró esta antes de que la entregaras, así que este intento no se guardó. Descarga tu archivo de resultados y dáselo a tu maestro(a)." }
   };
-  function g(k) { return GATE[S.lang][k]; }
+  function gateMsg(k) { return GATE[S.lang][k]; }
 
   function key() { return 'dillo-rc2-' + S.id; }
   function save() { try { localStorage.setItem(key(), JSON.stringify({ ans: S.ans, i: S.i, lang: S.lang })); } catch (e) {} }
@@ -108,7 +108,7 @@
       m.textContent = t('checking'); m.className = 'muted'; go.disabled = true;
       fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v) + '&a=' + encodeURIComponent('RC2'))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = g('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = g(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
+        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = gateMsg('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = gateMsg(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
         .catch(function () { S.msg = t('idoffline'); S.msgCls = 'muted'; startNow(); });
     }
     go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
@@ -449,7 +449,7 @@
   function renderResults() {
     var r = S.result, c = el('section', { 'class': 'card' });
     c.appendChild(el('h1', null, t('done')));
-    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', g('already_submitted')], locked: ['err', g('closed')], none: ['muted', t('practice')] }[S.sendState];
+    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
     var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_RC2_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
@@ -462,7 +462,7 @@
       tb.appendChild(el('tr', null, '<td><b>' + it.n + '</b> · ' + TYPES[S.lang][it.type][0] + '</td><td>' + it.teks + '</td><td><span class="pill ' + (ok ? 'l2' : 'l0') + '">' + (ok ? '✓ ' + t('right') : t('again')) + '</span></td>')); });
     var lv = el('table', { 'class': 'res' }); lv.appendChild(el('tr', null, '<th scope="col">' + t('marker') + '</th><th scope="col">' + t('q2') + '</th><th scope="col">' + t('lvl') + '</th>'));
     for (var k = 0; k < NM; k++) { var pts = r.items[2 * k] + r.items[2 * k + 1];
-      lv.appendChild(el('tr', null, '<td><b>' + (S.lang === 'es' ? 'MS ' : 'TM ') + (k + 1 + TM0) + '</b> · ' + TM_NAMES[S.lang][k + TM0] + '</td><td>' + (2 * k + 1) + ', ' + (2 * k + 2) + '</td><td><span class="pill l' + pts + '">' + t('levels')[pts] + '</span></td>')); }
+      lv.appendChild(el('tr', null, '<td><b>' + (S.lang === 'es' ? 'Día ' : 'Day ') + [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13][k + TM0] + '</b> · ' + TM_NAMES[S.lang][k + TM0] + '</td><td>' + (2 * k + 1) + ', ' + (2 * k + 2) + '</td><td><span class="pill l' + pts + '">' + t('levels')[pts] + '</span></td>')); }
     c.appendChild(el('h2', { style: 'margin-top:18px' }, t('lvlh'))); c.appendChild(lv);
     c.appendChild(el('p', null, t('pts') + ' <b>' + (5 + total) + '</b> ' + t('pts2')));
     c.appendChild(tb); c.appendChild(el('p', { 'class': 'muted' }, t('resnote')));

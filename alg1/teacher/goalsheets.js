@@ -22,18 +22,18 @@ function buildModel_(gsd, tm, info, bands, period, fmt) {
 
 var DC_TEXT = {
   en: { brand: 'Trail Map', tosum: 'Your Base camp', id: 'ID', period: 'Period', review: 'STAAR',
-    cols: ['Trail marker', 'Day', 'TEKS', 'Lesson', 'Base camp', 'Level', 'My goal', 'Score'],
-    leg1: 'Leg 1 · Lower trail', leg1d: 'Days 2–6', leg2: 'Leg 2 · Upper trail', leg2d: 'Days 8–13', tm: 'TM',
-    ridge: 'Ridge check', r1: '10 items · Trail markers 1–5', r2: '12 items · Trail markers 6–11',
-    summit: 'Summit', sinfo: 'Post-test · 22 items, parallel to Base camp',
+    cols: ['Trail marker', 'TEKS', 'Lesson', 'Base camp', 'Level', 'My goal', 'Score'],
+    leg1: 'Leg 1 · Lower trail', leg1d: 'Days 2–6', leg2: 'Leg 2 · Upper trail', leg2d: 'Days 8–13', tm: 'Day', dayw: 'Day',
+    ridge: 'Ridge check', r1: 'Day 7 · 10 items · Trail markers for Days 2–6', r2: 'Day 14 · 12 items · Trail markers for Days 8–13',
+    summit: 'Summit', sinfo: 'Day 15 · Post-test · 22 items, parallel to Base camp',
     legend: 'Level (2 Base camp items per marker): Mastered 2 of 2 · On the trail 1 of 2 · Not yet 0 of 2. TEKS in bold are readiness standards. My goal shows a suggested target.',
     goalh: 'Set your STAAR goal: circle your target band', sugg: 'Suggested next step',
     commit: 'I, {name}, commit to reaching my goal by {date}.', sig: 'Student signature', date: 'Date', ext: 'Extension' },
   es: { brand: 'Mapa del sendero', tosum: 'Tu Campamento base', id: 'ID', period: 'Periodo', review: 'STAAR',
-    cols: ['Marca', 'Día', 'TEKS', 'Lección', 'Campamento base', 'Nivel', 'Mi meta', 'Puntaje'],
-    leg1: 'Tramo 1 · Sendero bajo', leg1d: 'Días 2–6', leg2: 'Tramo 2 · Sendero alto', leg2d: 'Días 8–13', tm: 'MS',
-    ridge: 'Cresta', r1: 'Revisión en la cresta · 10 preguntas · Marcas 1–5', r2: 'Revisión en la cresta · 12 preguntas · Marcas 6–11',
-    summit: 'La cumbre', sinfo: 'Prueba final · 22 preguntas, paralela al Campamento base',
+    cols: ['Marca', 'TEKS', 'Lección', 'Campamento base', 'Nivel', 'Mi meta', 'Puntaje'],
+    leg1: 'Tramo 1 · Sendero bajo', leg1d: 'Días 2–6', leg2: 'Tramo 2 · Sendero alto', leg2d: 'Días 8–13', tm: 'Día', dayw: 'Día',
+    ridge: 'Cresta', r1: 'Día 7 · 10 preguntas · Marcas de los días 2–6', r2: 'Día 14 · 12 preguntas · Marcas de los días 8–13',
+    summit: 'La cumbre', sinfo: 'Día 15 · Prueba final · 22 preguntas, paralela al Campamento base',
     legend: 'Nivel (2 preguntas por marca): Dominado 2 de 2 · En el sendero 1 de 2 · Todavía no 0 de 2. Los TEKS en negrita son de preparación. Mi meta muestra una meta sugerida.',
     goalh: 'Mi meta de STAAR: encierra tu banda', sugg: 'Paso sugerido',
     commit: 'Yo, {name}, me comprometo a alcanzar mi meta para el {date}.', sig: 'Firma del estudiante', date: 'Fecha', ext: 'Extensión' }
@@ -65,7 +65,7 @@ function renderGoalSheets_(m, withPrintButton, fontCssUrl) {
     '@media screen{body{background:#ddd}.page{margin:12px auto;box-shadow:0 1px 4px rgba(0,0,0,.2)}#bar{position:sticky;top:0;background:' + NAVY + ';padding:8px;text-align:center;z-index:2}}' +
     '@media print{#bar{display:none}}';
   var logo = '<svg width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="' + NAVY + '"/><path d="M8 46 L26 18 L34 30 L40 22 L56 46 Z" fill="' + LIME + '"/><rect x="16" y="40" width="5" height="6" fill="' + ORG + '"/><rect x="23" y="36" width="5" height="10" fill="' + ORG + '"/><rect x="30" y="32" width="5" height="14" fill="' + ORG + '"/><rect x="37" y="28" width="5" height="18" fill="' + ORG + '"/><path d="M40 22 L40 12 L48 15 L40 18" fill="' + ORG + '"/></svg>';
-  var W = [9, 5, 20, 28, 9, 13, 8, 8];
+  var W = [10, 22, 31, 9, 12, 8, 8];
 
   function row(s, T, k, first) {
     var mk = m.markers[k], st = s.markers[k], lang = s.lang;
@@ -74,13 +74,12 @@ function renderGoalSheets_(m, withPrintButton, fontCssUrl) {
     var goal = st.base === 1 ? '<b>★ ' + T.ext + '</b>' : '<div class="ln"></div><div class="small">' + esc_(st.goal) + '</div>';
     var grew = (typeof st.score === 'number' && typeof st.base === 'number' && st.score > st.base);
     var score = pct_(st.score) + (grew ? ' ▲' : '');
-    return '<tr><td' + w(0) + '><div class="mk">' + T.tm + ' ' + (k + 1) + '</div></td><td class="c"' + w(1) + '>' + esc_(mk.day) +
-      '</td><td' + w(2) + '>' + teks + '</td><td' + w(3) + '>' + esc_(lang === 'es' ? mk.es : mk.en) + '</td><td class="c pct"' + w(4) + '>' + pct_(st.base) +
-      '</td><td class="c"' + w(5) + '>' + (st.level ? '<div class="pill" style="' + (LV[st.base] || '') + '">' + esc_(st.level) + '</div>' : '') +
-      '</td><td class="c"' + w(6) + '>' + goal + '</td><td class="c"' + w(7) + '><div class="ln">' + score + '</div></td></tr>';
+    return '<tr><td' + w(0) + '><div class="mk">' + T.dayw + ' ' + esc_(mk.day) + '</div></td><td' + w(1) + '>' + teks + '</td><td' + w(2) + '>' + esc_(lang === 'es' ? mk.es : mk.en) + '</td><td class="c pct"' + w(3) + '>' + pct_(st.base) +
+      '</td><td class="c"' + w(4) + '>' + (st.level ? '<div class="pill" style="' + (LV[st.base] || '') + '">' + esc_(st.level) + '</div>' : '') +
+      '</td><td class="c"' + w(5) + '>' + goal + '</td><td class="c"' + w(6) + '><div class="ln">' + score + '</div></td></tr>';
   }
   function check(label, info, day, v) {
-    return '<tr class="rg"><td class="rgl">' + label + '</td><td class="c">' + day + '</td><td></td><td>' + info + '</td><td class="c">–</td><td class="c">–</td><td class="c"><div class="ln"></div></td><td class="c"><div class="ln">' + pct_(v) + '</div></td></tr>';
+    return '<tr class="rg"><td class="rgl" colspan="2">' + label + '</td><td>' + info + '</td><td class="c">–</td><td class="c">–</td><td class="c"><div class="ln"></div></td><td class="c"><div class="ln">' + pct_(v) + '</div></td></tr>';
   }
   var pages = m.students.map(function (s) {
     var T = DC_TEXT[s.lang], bands = (s.lang === 'es' ? m.bandsEs : m.bandsEn).slice(2, 8);
@@ -108,7 +107,7 @@ function renderGoalSheets_(m, withPrintButton, fontCssUrl) {
       '</div></div>';
   });
   var bar = withPrintButton ? '<div id="bar"><button onclick="window.print()" style="font:600 15px Arial;padding:8px 20px;border-radius:8px;border:0;background:' + ORG + ';color:#1c2541;cursor:pointer">Print class set (' + m.students.length + ' pages)</button></div>' : '';
-  var fontHref = fontCssUrl || '../assets/fonts/fonts.css';
+  var fontHref = fontCssUrl || 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600&display=swap';
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><link href="' + fontHref + '" rel="stylesheet"><style>' + css + '</style></head><body>' + bar + pages.join('') + '</body></html>';
 }
 

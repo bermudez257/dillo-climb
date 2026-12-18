@@ -14,40 +14,40 @@
     es: ["Exponentes, radicales y polinomios","Factorización y ecuaciones literales","Funciones, pendiente y razón de cambio","Graficar rectas y desigualdades","Escribir ecuaciones lineales; dominio y rango","Resolver ecuaciones y desigualdades","Sistemas de ecuaciones","Gráficas cuadráticas y transformaciones","Resolver y escribir ecuaciones cuadráticas","Funciones exponenciales y sucesiones","Datos y modelos"]
   };
   var T = {
-    en: { sub: "Algebra I · Day 3 · Trail marker 2", welcome: "Trail marker 2", intro: "Factoring and literal equations. Answer all 4 questions. You will see your score right away. Copy it onto your goal sheet in the Trail marker 2 row.",
-      idl: "Type the student ID your teacher gave you", start: "Start Trail marker 2", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
+    en: { sub: "Algebra I · Day 3 Trail marker", welcome: "Day 3 Trail marker", intro: "Factoring and literal equations. Answer all 4 questions. You will see your score right away. Copy it onto your goal sheet in the Day 3 Trail marker row.",
+      idl: "Type the student ID your teacher gave you", start: "Start Day 3 Trail marker", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
       idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take Base Camp and download your results file at the end.",
       practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will still see your score, and you can download a results file for your teacher.",
       resume: "Welcome back! Your answers so far were saved on this device.", you: "Student ID", q: "Question", of: "of", tm: "Trail marker",
       back: "Back", next: "Next", review: "Review and submit", reset: "Clear", type: "Your answer", how: "How it works: ",
-      rvh: "Ready to submit?", rvall: "You answered all 4 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit Trail marker 2", keep: "Keep working",
+      rvh: "Ready to submit?", rvall: "You answered all 4 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit Day 3 Trail marker", keep: "Keep working",
       sending: "Sending your results to your teacher…", sent: "Your teacher has your results.", sendfail: "Your results did not reach your teacher. Download your results file and give it to your teacher.",
-      download: "Download my results file", resh: "Your trail map", overall: "Trail marker 2 score", levels: ["Not yet","On the trail","Mastered"], marker: "Trail marker", lvl: "Level",
-      resnote: "Write this score in the Score box of the Trail marker 2 row on your goal sheet. Did you beat your Base camp level? Then you earned growth points!", done: "You're done!",
+      download: "Download my results file", resh: "Your trail map", overall: "Day 3 Trail marker score", levels: ["Not yet","On the trail","Mastered"], marker: "Trail marker", lvl: "Level",
+      resnote: "Write this score in the Score box of the Day 3 Trail marker row on your goal sheet. Did you beat your Base camp level? Then you earned growth points!", done: "You're done!",
       solid: "Solid line", dashed: "Dashed line", shade: "Click a side of the line to shade it.", plot: "Click the grid to plot a point. Click a point again to remove it.",
       open: "Open point", closed: "Closed point", left: "Ray to the left", rgt: "Ray to the right", place: "Click the number line to place your point.", pool: "Tiles", partA: "Part A", partB: "Part B", choose: "Choose…", right: "Correct", again: "✗ Not this time", pts: "Climb points so far:", pts2: "(5 for finishing + 2 per correct). Your teacher's Sheet adds your growth and mastery points." },
-    es: { sub: "Álgebra I · Día 3 · Marca del sendero 2", welcome: "Marca del sendero 2", intro: "Factorización y ecuaciones literales. Contesta las 4 preguntas. Verás tu puntaje enseguida. Cópialo en tu hoja de metas, en la fila de la Marca del sendero 2.",
-      idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Marca del sendero 2", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
+    es: { sub: "Álgebra I · Marca del sendero del Día 3", welcome: "Marca del sendero del Día 3", intro: "Factorización y ecuaciones literales. Contesta las 4 preguntas. Verás tu puntaje enseguida. Cópialo en tu hoja de metas, en la fila de la Marca del sendero del Día 3.",
+      idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Marca del sendero del Día 3", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
       idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer el Campamento base y descargar tu archivo de resultados al final.",
       practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Igual verás tu puntaje y podrás descargar un archivo de resultados para tu maestro(a).",
       resume: "¡Bienvenido de nuevo! Tus respuestas se guardaron en este dispositivo.", you: "Número de estudiante", q: "Pregunta", of: "de", tm: "Marca del sendero",
       back: "Atrás", next: "Siguiente", review: "Revisar y entregar", reset: "Borrar", type: "Tu respuesta", how: "Cómo funciona: ",
-      rvh: "¿Listo para entregar?", rvall: "Contestaste las 4 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar la Marca del sendero 2", keep: "Seguir trabajando",
+      rvh: "¿Listo para entregar?", rvall: "Contestaste las 4 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar la Marca del sendero del Día 3", keep: "Seguir trabajando",
       sending: "Enviando tus resultados a tu maestro(a)…", sent: "Tu maestro(a) ya tiene tus resultados.", sendfail: "Tus resultados no llegaron a tu maestro(a). Descarga tu archivo de resultados y dáselo a tu maestro(a).",
-      download: "Descargar mi archivo de resultados", resh: "Tu mapa del sendero", overall: "Puntaje de la Marca del sendero 2", levels: ["Todavía no","En el sendero","Dominado"], marker: "Marca del sendero", lvl: "Nivel",
-      resnote: "Escribe este puntaje en la casilla de Puntaje de la fila Marca del sendero 2 en tu hoja de metas. ¿Superaste tu nivel del Campamento base? ¡Ganaste puntos de crecimiento!", done: "¡Terminaste!",
+      download: "Descargar mi archivo de resultados", resh: "Tu mapa del sendero", overall: "Puntaje de la Marca del sendero del Día 3", levels: ["Todavía no","En el sendero","Dominado"], marker: "Marca del sendero", lvl: "Nivel",
+      resnote: "Escribe este puntaje en la casilla de Puntaje de la fila Marca del sendero del Día 3 en tu hoja de metas. ¿Superaste tu nivel del Campamento base? ¡Ganaste puntos de crecimiento!", done: "¡Terminaste!",
       solid: "Línea continua", dashed: "Línea punteada", shade: "Haz clic en un lado de la recta para sombrearlo.", plot: "Haz clic en la cuadrícula para marcar un punto. Haz clic otra vez en un punto para quitarlo.",
       open: "Punto abierto", closed: "Punto cerrado", left: "Rayo a la izquierda", rgt: "Rayo a la derecha", place: "Haz clic en la recta numérica para colocar tu punto.", pool: "Fichas", partA: "Parte A", partB: "Parte B", choose: "Elige…", right: "Correcta", again: "✗ Esta vez no", pts: "Puntos de escalada hasta ahora:", pts2: "(5 por terminar + 2 por cada correcta). La hoja de tu maestro(a) suma tus puntos de crecimiento y dominio." }
   };
   (function () { var E = EXT_CFG, k = MARKER.slice(2);
-    Object.assign(T.en, { sub: 'Algebra I · Day ' + DAY + ' · Summit Seekers', welcome: 'Summit Seekers · Trail marker ' + k, intro: E.en + ' This is the extension challenge for climbers who mastered this bundle at Base camp. Get at least ' + PASS + ' of ' + N + ' right to earn the 10-point extension challenge. If you get fewer, you can fix your answers and try again.',
+    Object.assign(T.en, { sub: 'Algebra I · Day ' + DAY + ' · Summit Seekers', welcome: 'Summit Seekers · Day ' + DAY + ' Trail marker', intro: E.en + ' This is the extension challenge for climbers who mastered this bundle at Base camp. Get at least ' + PASS + ' of ' + N + ' right to earn the 10-point extension challenge. If you get fewer, you can fix your answers and try again.',
       start: 'Start Summit Seekers', idoffline: "Couldn't reach your teacher's Sheet. You can still do the challenge and download your results file at the end.", rvall: 'You answered all ' + N + ' questions.', submit: 'Check my answers',
       overall: 'Summit Seekers score', done: 'Challenge complete!', notyeth: 'Almost there!', notyet: 'You need at least ' + PASS + ' of ' + N + ' right. Fix the questions marked “Look again”, then check again. Nothing was sent yet.', retry: 'Fix my answers',
-      resnote: 'You earned the 10-point extension challenge. Your teacher’s Sheet logs it as EXT for Trail marker ' + k + '.', pts: 'Climb points earned:', pts2: '(extension challenge)' });
-    Object.assign(T.es, { sub: 'Álgebra I · Día ' + DAY + ' · Conquistadores de la Cumbre', welcome: 'Conquistadores de la Cumbre · Marca del sendero ' + k, intro: E.es + ' Este es el reto de extensión para quienes dominaron este grupo en el Campamento base. Contesta bien al menos ' + PASS + ' de ' + N + ' para ganar el reto de extensión de 10 puntos. Si tienes menos, puedes corregir tus respuestas e intentarlo otra vez.',
+      resnote: 'You earned the 10-point extension challenge. Your teacher’s Sheet logs it as EXT for the Day ' + DAY + ' Trail marker.', pts: 'Climb points earned:', pts2: '(extension challenge)' });
+    Object.assign(T.es, { sub: 'Álgebra I · Día ' + DAY + ' · Conquistadores de la Cumbre', welcome: 'Conquistadores de la Cumbre · Marca del sendero del Día ' + DAY, intro: E.es + ' Este es el reto de extensión para quienes dominaron este grupo en el Campamento base. Contesta bien al menos ' + PASS + ' de ' + N + ' para ganar el reto de extensión de 10 puntos. Si tienes menos, puedes corregir tus respuestas e intentarlo otra vez.',
       start: 'Empezar el reto', idoffline: 'No se pudo conectar con la hoja de tu maestro(a). Igual puedes hacer el reto y descargar tu archivo de resultados al final.', rvall: 'Contestaste las ' + N + ' preguntas.', submit: 'Revisar mis respuestas',
       overall: 'Puntaje de Conquistadores de la Cumbre', done: '¡Reto completado!', notyeth: '¡Ya casi!', notyet: 'Necesitas al menos ' + PASS + ' de ' + N + ' correctas. Corrige las preguntas marcadas “Revisa otra vez” y vuelve a revisar. Todavía no se envió nada.', retry: 'Corregir mis respuestas',
-      resnote: 'Ganaste el reto de extensión de 10 puntos. La hoja de tu maestro(a) lo registra como EXT de la Marca del sendero ' + k + '.', pts: 'Puntos de escalada ganados:', pts2: '(reto de extensión)' });
+      resnote: 'Ganaste el reto de extensión de 10 puntos. La hoja de tu maestro(a) lo registra como EXT de la Marca del sendero del Día ' + DAY + '.', pts: 'Puntos de escalada ganados:', pts2: '(reto de extensión)' });
   })();
   var TYPES = {
     en: { dd_sort:["Drag and drop","Some boxes take several tiles. Drag a tile (or tap it, then tap a box). Drag it back to change your answer."], dd_slots:["Drag and drop","Some tiles are extras. Drag a tile into each box (or tap the tile, then the box). Tap a placed tile to send it back."],
@@ -80,7 +80,7 @@
       already_submitted: "Este intento no se guardó porque ya habías entregado esta. Pregúntale a tu maestro(a) si necesitas otro intento.",
       closed: "Tu maestro(a) cerró esta antes de que la entregaras, así que este intento no se guardó. Descarga tu archivo de resultados y dáselo a tu maestro(a)." }
   };
-  function g(k) { return GATE[S.lang][k]; }
+  function gateMsg(k) { return GATE[S.lang][k]; }
 
   function key() { return 'dillo-ext-' + MARKER.toLowerCase() + '-' + S.id; }
   function save() { try { localStorage.setItem(key(), JSON.stringify({ ans: S.ans, i: S.i, lang: S.lang })); } catch (e) {} }
@@ -121,7 +121,7 @@
       m.textContent = t('checking'); m.className = 'muted'; go.disabled = true;
       fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v) + '&a=' + encodeURIComponent(('EXT' + String(MARKER).replace(/^TM/, ''))))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = g('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = g(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
+        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = gateMsg('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = gateMsg(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
         .catch(function () { S.msg = t('idoffline'); S.msgCls = 'muted'; startNow(); });
     }
     go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
@@ -463,7 +463,7 @@
   function renderResults() {
     var r = S.result, c = el('section', { 'class': 'card' });
     c.appendChild(el('h1', null, r.passed ? t('done') : t('notyeth')));
-    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', g('already_submitted')], locked: ['err', g('closed')], none: ['muted', t('practice')], notyet: ['err', t('notyet')] }[S.sendState];
+    var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')], notyet: ['err', t('notyet')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
     if (!r.passed) { var rt = el('button', { 'class': 'btn pri', type: 'button' }, '← ' + t('retry'));
       rt.onclick = function () { var k = r.items.indexOf(0); S.i = k < 0 ? 0 : k; S.screen = 'item'; S.msg = ''; render(); }; c.appendChild(rt); }

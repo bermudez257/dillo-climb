@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 6 (Bundle 5 / Trail marker 5) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 6 (Bundle 5 / Day 6 Trail marker) · 5 items, 5 TEI types.
    Theme: reasonable domain and range in real situations. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM5", day:6, pass:4,
   en:"Writing linear equations; domain and range: decide what values make sense in a real situation, and defend your choice.",

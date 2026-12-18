@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Trail marker 6 (Day 8) · 4 items, 4 TEI types.
+/* Dillo Climb · Algebra I · Day 8 Trail marker · 4 items, 4 TEI types.
    Bundle 6: A.5A (readiness), A.5B, A.2H. Original items (c) Dillo Climb. */
 var BC_ITEMS = [
  { n:1, tm:6, teks:"A.5A", type:"text",

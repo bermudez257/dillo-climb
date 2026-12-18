@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Trail marker 10 (Day 12) · 4 items, 4 TEI types.
+/* Dillo Climb · Algebra I · Day 12 Trail marker · 4 items, 4 TEI types.
    Bundle 10: A.9C and A.9D (readiness), A.12D, A.9B. Item 1 is decay and item 2 is growth, like Base camp items 19-20. Original items (c) Dillo Climb. */
 var BC_ITEMS = [
  { n:1, tm:10, teks:"A.9C", type:"inline",

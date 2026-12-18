@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 13 (Bundle 11 / Trail marker 11) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 13 (Bundle 11 / Day 13 Trail marker) · 5 items, 5 TEI types.
    Theme: run a regression, use it to predict, and critique the fit. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM11", day:13, pass:4,
   en:"Data and modeling: use regression models to make predictions, and decide how much to trust them.",

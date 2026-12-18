@@ -1,4 +1,4 @@
-/* Dillo Climb · Algebra I · Summit Seekers extension, Day 9 (Bundle 7 / Trail marker 7) · 5 items, 5 TEI types.
+/* Dillo Climb · Algebra I · Summit Seekers extension, Day 9 (Bundle 7 / Day 9 Trail marker) · 5 items, 5 TEI types.
    Theme: the best deal. Compare plans, find break-even points and reason about systems. Original items (c) Dillo Climb. */
 var EXT_CFG = { marker:"TM7", day:9, pass:4,
   en:"Systems of equations: compare two plans, find the break-even point and decide which deal is better.",
