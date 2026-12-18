@@ -1,6 +1,7 @@
 /* Dillo Climb · Trail marker runner (adapted from the Base Camp runner). No accounts: the student types the ID their teacher gave them.
    Class link: index.html?s=<teacher's Apps Script web app URL>&t=<optional class label>
-   Without ?s= the page runs in practice mode and the student can only download a results file. */
+   Without ?s= the page runs in practice mode: the score shows on screen and nothing is saved.
+   The results-file button appears only when sending to the Sheet fails (emergency backup; Mayra, Dec 18). */
 (function () {
   var P = new URLSearchParams(location.search);
   var SERVER = P.get('s') || '';
@@ -13,8 +14,8 @@
   var T = {
     en: { sub: "Algebra I · Day 10 Trail marker", welcome: "Day 10 Trail marker", intro: "Quadratic graphs and transformations. Answer all 4 questions. You will see your score right away. Copy it onto your goal sheet in the Day 10 Trail marker row.",
       idl: "Type the student ID your teacher gave you", start: "Start Day 10 Trail marker", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
-      idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take Base Camp and download your results file at the end.",
-      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will still see your score, and you can download a results file for your teacher.",
+      idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still finish and download your results file at the end.",
+      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will see your score at the end, but it won't be saved.",
       resume: "Welcome back! Your answers so far were saved on this device.", you: "Student ID", q: "Question", of: "of", tm: "Trail marker",
       back: "Back", next: "Next", review: "Review and submit", reset: "Clear", type: "Your answer", how: "How it works: ",
       rvh: "Ready to submit?", rvall: "You answered all 4 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit Day 10 Trail marker", keep: "Keep working",
@@ -25,8 +26,8 @@
       open: "Open point", closed: "Closed point", left: "Ray to the left", rgt: "Ray to the right", place: "Click the number line to place your point.", pool: "Tiles", partA: "Part A", partB: "Part B", choose: "Choose…", right: "Correct", again: "✗ Not this time", pts: "Climb points so far:", pts2: "(5 for finishing + 2 per correct). Your teacher's Sheet adds your growth and mastery points." },
     es: { sub: "Álgebra I · Marca del sendero del Día 10", welcome: "Marca del sendero del Día 10", intro: "Gráficas cuadráticas y transformaciones. Contesta las 4 preguntas. Verás tu puntaje enseguida. Cópialo en tu hoja de metas, en la fila de la Marca del sendero del Día 10.",
       idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Marca del sendero del Día 10", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
-      idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer el Campamento base y descargar tu archivo de resultados al final.",
-      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Igual verás tu puntaje y podrás descargar un archivo de resultados para tu maestro(a).",
+      idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Igual puedes terminar y descargar tu archivo de resultados al final.",
+      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Al final verás tu puntaje, pero no se guardará.",
       resume: "¡Bienvenido de nuevo! Tus respuestas se guardaron en este dispositivo.", you: "Número de estudiante", q: "Pregunta", of: "de", tm: "Marca del sendero",
       back: "Atrás", next: "Siguiente", review: "Revisar y entregar", reset: "Borrar", type: "Tu respuesta", how: "Cómo funciona: ",
       rvh: "¿Listo para entregar?", rvall: "Contestaste las 4 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar la Marca del sendero del Día 10", keep: "Seguir trabajando",
@@ -453,9 +454,9 @@
     c.appendChild(el('h1', null, t('done')));
     var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
-    var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
+    var dl = el('button', { 'class': 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_TM8_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
-    c.appendChild(dl);
+    if (S.sendState === 'fail') c.appendChild(dl); // backup only when sending fails
     var total = r.items.reduce(function (s, x) { return s + x; }, 0);
     c.appendChild(el('h2', { style: 'margin-top:22px' }, t('resh')));
     c.appendChild(el('div', null, '<span class="muted">' + t('overall') + '</span><div class="big">' + Math.round(total / N * 100) + '%</div>'));

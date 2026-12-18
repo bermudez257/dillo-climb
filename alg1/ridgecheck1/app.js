@@ -1,6 +1,7 @@
 /* Dillo Climb · Ridge check 1 runner (adapted from the Trail marker and Base Camp runners). Form 'rc1': 10 items, items 2k-1 and 2k = Trail marker k. No accounts: the student types the ID their teacher gave them.
    Class link: index.html?s=<teacher's Apps Script web app URL>&t=<optional class label>
-   Without ?s= the page runs in practice mode and the student can only download a results file. */
+   Without ?s= the page runs in practice mode: the score shows on screen and nothing is saved.
+   The results-file button appears only when sending to the Sheet fails (emergency backup; Mayra, Dec 18). */
 (function () {
   var P = new URLSearchParams(location.search);
   var SERVER = P.get('s') || '';
@@ -14,7 +15,7 @@
     en: { sub: "Algebra I · Day 7 · Ridge check 1", welcome: "Ridge check 1", intro: "You made it to the ridge! This checkpoint covers the Trail markers for Days 2 to 6, two questions for each. Answer all 10 questions. You will see your score and your level on each Trail marker right away. Copy your score onto your goal sheet in the Ridge check 1 row.",
       idl: "Type the student ID your teacher gave you", start: "Start Ridge check 1", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
       idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take the Ridge check and download your results file at the end.",
-      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will still see your score, and you can download a results file for your teacher.",
+      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will see your score at the end, but it won't be saved.",
       resume: "Welcome back! Your answers so far were saved on this device.", you: "Student ID", q: "Question", of: "of", tm: "Trail marker",
       back: "Back", next: "Next", review: "Review and submit", reset: "Clear", type: "Your answer", how: "How it works: ",
       rvh: "Ready to submit?", rvall: "You answered all 10 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit Ridge check 1", keep: "Keep working",
@@ -26,7 +27,7 @@
     es: { sub: "Álgebra I · Día 7 · Revisión en la cresta 1", welcome: "Revisión en la cresta 1", intro: "¡Llegaste a la cresta! Esta revisión cubre las Marcas del sendero de los días 2 a 6, dos preguntas de cada una. Contesta las 10 preguntas. Verás enseguida tu puntaje y tu nivel en cada Marca del sendero. Copia tu puntaje en tu hoja de metas, en la fila de la Revisión en la cresta 1.",
       idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Revisión en la cresta 1", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
       idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer la Revisión en la cresta y descargar tu archivo de resultados al final.",
-      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Igual verás tu puntaje y podrás descargar un archivo de resultados para tu maestro(a).",
+      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Al final verás tu puntaje, pero no se guardará.",
       resume: "¡Bienvenido de nuevo! Tus respuestas se guardaron en este dispositivo.", you: "Número de estudiante", q: "Pregunta", of: "de", tm: "Marca del sendero",
       back: "Atrás", next: "Siguiente", review: "Revisar y entregar", reset: "Borrar", type: "Tu respuesta", how: "Cómo funciona: ",
       rvh: "¿Listo para entregar?", rvall: "Contestaste las 10 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar la Revisión en la cresta 1", keep: "Seguir trabajando",
@@ -453,9 +454,9 @@
     c.appendChild(el('h1', null, t('done')));
     var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
-    var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
+    var dl = el('button', { 'class': 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_RC1_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
-    c.appendChild(dl);
+    if (S.sendState === 'fail') c.appendChild(dl); // backup only when sending fails
     var total = r.items.reduce(function (s, x) { return s + x; }, 0);
     c.appendChild(el('h2', { style: 'margin-top:22px' }, t('resh')));
     c.appendChild(el('div', null, '<span class="muted">' + t('overall') + '</span><div class="big">' + Math.round(total / N * 100) + '%</div>'));

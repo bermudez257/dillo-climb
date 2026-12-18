@@ -2,7 +2,8 @@
    items 2k-1 and 2k = Trail marker k (TM1-TM11). No accounts: the student types the ID their teacher gave them.
    On Submit the teacher's web app writes one row per marker and replies with the student's Base Camp levels (base), so the results screen shows growth.
    Class link: index.html?s=<teacher's Apps Script web app URL>&t=<optional class label>
-   Without ?s= the page runs in practice mode and the student can only download a results file. */
+   Without ?s= the page runs in practice mode: the score shows on screen and nothing is saved.
+   The results-file button appears only when sending to the Sheet fails (emergency backup; Mayra, Dec 18). */
 (function () {
   var P = new URLSearchParams(location.search);
   var SERVER = P.get('s') || '';
@@ -16,7 +17,7 @@
     en: { sub: "Algebra I · Day 15 · Summit", welcome: "Summit day", intro: "This is the last push to the top! The Summit has 22 questions, two for each Trail marker, just like Base Camp. Take your time and use the tips. When you submit, you will see how far you climbed on every Trail marker since Base Camp.",
       idl: "Type the student ID your teacher gave you", start: "Start the Summit", idbad: "Type your student ID (numbers only).", checking: "Checking your ID…",
       idunknown: "Your teacher's list doesn't have that ID. Check it and try again, or ask your teacher.", idoffline: "Couldn't reach your teacher's Sheet. You can still take the Summit and download your results file at the end.",
-      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will still see your score, and you can download a results file for your teacher.",
+      practice: "Practice mode: this link isn't connected to a teacher's Sheet. You will see your score at the end, but it won't be saved.",
       resume: "Welcome back! Your answers so far were saved on this device.", you: "Student ID", q: "Question", of: "of", tm: "Trail marker",
       back: "Back", next: "Next", review: "Review and submit", reset: "Clear", type: "Your answer", how: "How it works: ",
       rvh: "Ready to submit?", rvall: "You answered all 22 questions.", rvmiss: "Not answered yet:", rvnote: "Blank answers count as wrong. Answer what you can, then submit.", submit: "Submit the Summit", keep: "Keep working",
@@ -28,7 +29,7 @@
     es: { sub: "Álgebra I · Día 15 · La cumbre", welcome: "Día de la cumbre", intro: "¡Este es el último empujón hasta la cima! La cumbre tiene 22 preguntas, dos de cada Marca del sendero, igual que el Campamento base. Tómate tu tiempo y usa los consejos. Al entregar, verás cuánto subiste en cada Marca del sendero desde el Campamento base.",
       idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la cumbre", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
       idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer la cumbre y descargar tu archivo de resultados al final.",
-      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Igual verás tu puntaje y podrás descargar un archivo de resultados para tu maestro(a).",
+      practice: "Modo de práctica: este enlace no está conectado a la hoja de un(a) maestro(a). Al final verás tu puntaje, pero no se guardará.",
       resume: "¡Bienvenido de nuevo! Tus respuestas se guardaron en este dispositivo.", you: "Número de estudiante", q: "Pregunta", of: "de", tm: "Marca del sendero",
       back: "Atrás", next: "Siguiente", review: "Revisar y entregar", reset: "Borrar", type: "Tu respuesta", how: "Cómo funciona: ",
       rvh: "¿Listo para entregar?", rvall: "Contestaste las 22 preguntas.", rvmiss: "Sin contestar:", rvnote: "Las respuestas en blanco cuentan como incorrectas. Contesta lo que puedas y luego entrega.", submit: "Entregar la cumbre", keep: "Seguir trabajando",
@@ -455,9 +456,9 @@
     c.appendChild(el('h1', null, t('done')));
     var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
-    var dl = el('button', { 'class': S.sendState === 'sent' ? 'btn' : 'btn pri', type: 'button' }, '⬇ ' + t('download'));
+    var dl = el('button', { 'class': 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_Summit_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
-    c.appendChild(dl);
+    if (S.sendState === 'fail') c.appendChild(dl); // backup only when sending fails
     var total = r.items.reduce(function (s, x) { return s + x; }, 0), B = S.base, sumPct = Math.round(total / N * 100);
     c.insertBefore(el('img', { src: 'img/cumbre-planting-flag.png', alt: '', 'class': 'hero' }), c.firstChild);
     c.appendChild(el('h2', { style: 'margin-top:22px' }, t('resh')));
