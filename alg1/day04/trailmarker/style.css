@@ -73,3 +73,5 @@ table.grid input{width:24px;height:24px;accent-color:var(--blue)}
 .fr>span:first-child{border-bottom:.07em solid currentColor}
 sup.sf{font-size:70%;vertical-align:baseline;line-height:1}
 sup.sf .fr{vertical-align:1.5em;margin:0 0 0 .04em}
+/* result labels are not buttons */
+.res .pill{background:none;border:0;padding:0;border-radius:0;cursor:default}.res .pill.l2{color:#2f5a2c}.res .pill.l0{color:#a1300b}
