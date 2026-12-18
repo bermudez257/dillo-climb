@@ -22,7 +22,7 @@
       download: "Download my results file", resh: "Your trail map", overall: "Trail marker 6 score", levels: ["Not yet","On the trail","Mastered"], marker: "Trail marker", lvl: "Level",
       resnote: "Write this score in the Score box of the Trail marker 6 row on your goal sheet. Did you beat your Base camp level? Then you earned growth points!", done: "You're done!",
       solid: "Solid line", dashed: "Dashed line", shade: "Click a side of the line to shade it.", plot: "Click the grid to plot a point. Click a point again to remove it.",
-      open: "Open point", closed: "Closed point", left: "Ray to the left", rgt: "Ray to the right", place: "Click the number line to place your point.", pool: "Tiles", partA: "Part A", partB: "Part B", choose: "Choose…", right: "Correct", again: "Look again", pts: "Climb points so far:", pts2: "(5 for finishing + 2 per correct). Your teacher's Sheet adds your growth and mastery points." },
+      open: "Open point", closed: "Closed point", left: "Ray to the left", rgt: "Ray to the right", place: "Click the number line to place your point.", pool: "Tiles", partA: "Part A", partB: "Part B", choose: "Choose…", right: "Correct", again: "✗ Not this time", pts: "Climb points so far:", pts2: "(5 for finishing + 2 per correct). Your teacher's Sheet adds your growth and mastery points." },
     es: { sub: "Álgebra I · Día 8 · Marca del sendero 6", welcome: "Marca del sendero 6", intro: "Resolver ecuaciones y desigualdades lineales. Contesta las 4 preguntas. Verás tu puntaje enseguida. Cópialo en tu hoja de metas, en la fila de la Marca del sendero 6.",
       idl: "Escribe el número de estudiante que te dio tu maestro(a)", start: "Empezar la Marca del sendero 6", idbad: "Escribe tu número de estudiante (solo números).", checking: "Revisando tu número…",
       idunknown: "La lista de tu maestro(a) no tiene ese número. Revísalo e intenta otra vez, o pregúntale a tu maestro(a).", idoffline: "No se pudo conectar con la hoja de tu maestro(a). Puedes hacer el Campamento base y descargar tu archivo de resultados al final.",
@@ -34,7 +34,7 @@
       download: "Descargar mi archivo de resultados", resh: "Tu mapa del sendero", overall: "Puntaje de la Marca del sendero 6", levels: ["Todavía no","En el sendero","Dominado"], marker: "Marca del sendero", lvl: "Nivel",
       resnote: "Escribe este puntaje en la casilla de Puntaje de la fila Marca del sendero 6 en tu hoja de metas. ¿Superaste tu nivel del Campamento base? ¡Ganaste puntos de crecimiento!", done: "¡Terminaste!",
       solid: "Línea continua", dashed: "Línea punteada", shade: "Haz clic en un lado de la recta para sombrearlo.", plot: "Haz clic en la cuadrícula para marcar un punto. Haz clic otra vez en un punto para quitarlo.",
-      open: "Punto abierto", closed: "Punto cerrado", left: "Rayo a la izquierda", rgt: "Rayo a la derecha", place: "Haz clic en la recta numérica para colocar tu punto.", pool: "Fichas", partA: "Parte A", partB: "Parte B", choose: "Elige…", right: "Correcta", again: "Revisa otra vez", pts: "Puntos de escalada hasta ahora:", pts2: "(5 por terminar + 2 por cada correcta). La hoja de tu maestro(a) suma tus puntos de crecimiento y dominio." }
+      open: "Punto abierto", closed: "Punto cerrado", left: "Rayo a la izquierda", rgt: "Rayo a la derecha", place: "Haz clic en la recta numérica para colocar tu punto.", pool: "Fichas", partA: "Parte A", partB: "Parte B", choose: "Elige…", right: "Correcta", again: "✗ Esta vez no", pts: "Puntos de escalada hasta ahora:", pts2: "(5 por terminar + 2 por cada correcta). La hoja de tu maestro(a) suma tus puntos de crecimiento y dominio." }
   };
   var TYPES = {
     en: { dd_sort:["Drag and drop","Some boxes take several tiles. Drag a tile (or tap it, then tap a box). Drag it back to change your answer."], dd_slots:["Drag and drop","Some tiles are extras. Drag a tile into each box (or tap the tile, then the box). Tap a placed tile to send it back."],
@@ -80,7 +80,9 @@
   document.getElementById('lang-en').onclick = function () { setLang('en'); };
   document.getElementById('lang-es').onclick = function () { setLang('es'); };
 
-  function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); }
+  function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); idBar(); }
+  // The student's ID stays on screen after the start screen (questions, review, results), so the teacher can check it at a glance.
+  function idBar() { if (!S.id || S.screen === 'start') return; app.insertBefore(el('div', { 'class': 'idbar', role: 'note' }, '<span>' + t('you') + '</span> <b>' + S.id + '</b>'), app.firstChild); }
 
   // ---------- start
   function renderStart() {
@@ -138,7 +140,7 @@
     if (S.msg) { c.appendChild(el('p', { 'class': S.msgCls || 'ok', role: 'status' }, S.msg)); S.msg = ''; S.msgCls = ''; }
     var h = el('div', { 'class': 'qhead' });
     h.appendChild(el('div', { 'class': 'qnum' }, t('q') + ' ' + it.n + ' ' + t('of') + ' ' + N));
-    h.appendChild(el('div', null, '<span class="chip">' + ty[0] + '</span> <span class="muted">' + t('you') + ': ' + S.id + '</span>'));
+    h.appendChild(el('div', null, '<span class="chip">' + ty[0] + '</span>'));
     c.appendChild(h);
     c.appendChild(el('div', { 'class': 'tip' }, '<b>' + t('how') + '</b>' + ty[1]));
     var body = el('div');
