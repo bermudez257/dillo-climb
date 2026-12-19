@@ -88,7 +88,30 @@
 
   function render() { app.innerHTML = ''; ({ start: renderStart, item: renderItem, review: renderReview, results: renderResults })[S.screen](); idBar(); }
   // The student's ID stays on screen after the start screen (questions, review, results), so the teacher can check it at a glance.
-  function idBar() { if (PREVIEW) { app.insertBefore(el('div', { 'class': 'idbar', role: 'note', style: 'background:#f28a2e;color:#1c2541' }, pvMsg()), app.firstChild); return; } if (!S.id || S.screen === 'start') return; app.insertBefore(el('div', { 'class': 'idbar', role: 'note' }, '<span>' + t('you') + '</span> <b>' + S.id + '</b>'), app.firstChild); }
+  // ---- goal-sheet feedback (teacher script v9+): Base camp score and goal before starting, points after submitting
+  function fbPct(x) { return Math.round(x * 100) + '%'; }
+  function fbBar() {
+    var c = S.chk || {}; if (typeof c.base !== 'number' || S.screen === 'results') return '';
+    var es = S.lang === 'es';
+    return ' <span style="margin-left:14px">' + (es ? 'Campamento base' : 'Base camp') + ' <b>' + fbPct(c.base) + '</b></span>' +
+      (typeof c.goal === 'number' ? ' <span style="margin-left:14px">' + (es ? 'Meta de hoy' : 'Goal today') + ' <b>' + (c.goal >= 1 ? '100%' : fbPct(c.goal) + '+') + '</b></span>' : '');
+  }
+  function goalBox(c) {
+    var f = S.fb; if (!f) return;
+    var es = S.lang === 'es', rows = [], r = S.result || {};
+    var base = typeof f.base === 'number' ? f.base : null, goal = typeof f.goal === 'number' ? f.goal : null;
+    if (typeof r.pct === 'number' && FORM !== 'basecamp') rows.push([es ? 'Tu resultado de hoy' : 'Your score today', fbPct(r.pct)]);
+    if (base !== null) rows.push([es ? 'Tu campamento base' : 'Your Base camp score', fbPct(base)]);
+    if (goal !== null && typeof r.pct === 'number' && FORM === 'tm') rows.push([es ? 'Meta de hoy' : 'Goal today', (goal >= 1 ? '100%' : fbPct(goal) + '+') + (r.pct >= goal ? (es ? ' · ¡Lograda! ✓' : ' · Met! ✓') : (es ? ' · Todavía no' : ' · Not yet'))]);
+    if (typeof f.points === 'number') rows.push([es ? 'Puntos de escalada ganados' : 'Climb points earned', '+' + f.points]);
+    if (f.band) rows.push([es ? 'Tu nivel inicial' : 'Your starting band', f.band]);
+    if (f.goalBand || f.suggested) rows.push([es ? 'Tu meta (nivel)' : 'Your goal band', f.goalBand || f.suggested]);
+    if (!rows.length) return;
+    var h = '<h2 style="margin:0 0 8px">' + (es ? 'Copia esto en tu hoja de metas' : 'Copy this onto your goal sheet') + '</h2><table class="res" style="margin:0">' +
+      rows.map(function (x) { return '<tr><td>' + x[0] + '</td><td style="font-size:1.25em"><b>' + x[1] + '</b></td></tr>'; }).join('') + '</table>';
+    c.appendChild(el('div', { role: 'note', style: 'border:3px solid #f28a2e;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fff8ef' }, h));
+  }
+  function idBar() { if (PREVIEW) { app.insertBefore(el('div', { 'class': 'idbar', role: 'note', style: 'background:#f28a2e;color:#1c2541' }, pvMsg()), app.firstChild); return; } if (!S.id || S.screen === 'start') return; app.insertBefore(el('div', { 'class': 'idbar', role: 'note' }, '<span>' + t('you') + '</span> <b>' + S.id + '</b>' + fbBar()), app.firstChild); }
 
   // ---------- start
   function renderStart() {
@@ -115,7 +138,7 @@
       m.textContent = t('checking'); m.className = 'muted'; go.disabled = true;
       fetch(SERVER + (SERVER.indexOf('?') < 0 ? '?' : '&') + 'action=check&id=' + encodeURIComponent(v) + '&a=' + encodeURIComponent(MARKER))
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = gateMsg('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = gateMsg(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else startNow(); })
+        .then(function (j) { if (j && j.known === false) { S.msg = t('idunknown'); S.msgCls = 'err'; render(); } else if (j && j.open === false) { S.msg = gateMsg('locked'); S.msgCls = 'err'; render(); } else if (j && j.done === true) { S.msg = gateMsg(FORM === 'ext' ? 'extdone' : 'done'); S.msgCls = FORM === 'ext' ? 'ok' : 'err'; render(); } else { S.chk = j || {}; startNow(); } })
         .catch(function () { S.msg = gateMsg('offline'); S.msgCls = 'err'; render(); }); // locked unless the Sheet says open (Mayra, Dec 18)
     }
     go.onclick = begin; inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') begin(); });
@@ -446,7 +469,7 @@
     if (!SERVER) return;
     fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'submit' }, S.result)) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { S.sendState = (j && j.ok) ? 'sent' : (j && (j.error === 'already_submitted' || j.error === 'locked') ? j.error : 'fail'); render(); })
+      .then(function (j) { if (j && j.ok) S.fb = j; S.sendState = (j && j.ok) ? 'sent' : (j && (j.error === 'already_submitted' || j.error === 'locked') ? j.error : 'fail'); render(); })
       .catch(function () { S.sendState = 'fail'; render(); });
   }
   function csv() {
@@ -458,6 +481,7 @@
     c.appendChild(el('h1', null, t('done')));
     var st = { sending: ['muted', t('sending')], sent: ['ok', t('sent')], fail: ['err', t('sendfail')], already_submitted: ['err', gateMsg('already_submitted')], locked: ['err', gateMsg('closed')], none: ['muted', t('practice')] }[S.sendState];
     c.appendChild(el('p', { 'class': st[0], role: 'status' }, st[1]));
+    goalBox(c);
     var dl = el('button', { 'class': 'btn pri', type: 'button' }, '⬇ ' + t('download'));
     dl.onclick = function () { var b = new Blob([csv()], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'DilloClimb_TM6_' + r.id + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
     if (S.sendState === 'fail') c.appendChild(dl); // backup only when sending fails
@@ -467,7 +491,7 @@
     var tb = el('table', { 'class': 'res' }); tb.appendChild(el('tr', null, '<th scope="col">' + t('q') + '</th><th scope="col">TEKS</th><th scope="col"></th>'));
     BC_ITEMS.forEach(function (it, k) { var ok = r.items[k] === 1;
       tb.appendChild(el('tr', null, '<td><b>' + it.n + '</b> · ' + TYPES[S.lang][it.type][0] + '</td><td>' + it.teks + '</td><td><span class="pill ' + (ok ? 'l2' : 'l0') + '">' + (ok ? '✓ ' + t('right') : t('again')) + '</span></td>')); });
-    c.appendChild(el('p', null, t('pts') + ' <b>' + (5 + 2 * total) + '</b> ' + t('pts2')));
+    if (!(S.fb && typeof S.fb.points === 'number')) c.appendChild(el('p', null, t('pts') + ' <b>' + (5 + 2 * total) + '</b> ' + t('pts2')));
     c.appendChild(tb); c.appendChild(el('p', { 'class': 'muted' }, t('resnote')));
     app.appendChild(c);
     if (S.sendState === 'sent') { try { localStorage.removeItem(key()); } catch (e) {} }
