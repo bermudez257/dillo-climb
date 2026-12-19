@@ -54,7 +54,7 @@
       hotspot:["Punto activo","Cuenta cuántos debes seleccionar. Haz clic otra vez para quitar la selección."], mc:["Opción múltiple","Lee todas las opciones antes de elegir."] }
   };
 
-  var S = { lang: 'en', screen: 'start', id: '', i: 0, ans: {}, msg: '', msgCls: '', sendState: '', result: null };
+  var S = { lang: 'en', screen: 'start', id: /^\d{1,12}$/.test(P.get('id') || '') ? P.get('id') : '', i: 0, ans: {}, msg: '', msgCls: '', sendState: '', result: null };
   var app = document.getElementById('app');
   var t = function (k) { return T[S.lang][k]; };
   // ---------- teacher locks + one try (Sheet script v8). Older Sheets ignore the a= parameter and answer known only.
@@ -126,6 +126,10 @@
     row.appendChild(inp); row.appendChild(go); c.appendChild(row);
     if (PREVIEW) { lab.style.display = 'none'; inp.style.display = 'none'; }
     var m = el('p', { 'class': S.msgCls || 'muted', role: 'status' }, S.msg || ''); c.appendChild(m);
+    if (SERVER && !PREVIEW) { // v10: students without an ID sign themselves up first
+      var jq = new URLSearchParams({ s: SERVER }); if (S.lang === 'es') jq.set('lang', 'es');
+      c.appendChild(el('p', { 'class': 'muted' }, (S.lang === 'es' ? '¿Todavía no tienes número Dillo? ' : 'No Dillo ID yet? ') + '<a href="../join/?' + jq.toString() + '">' + (S.lang === 'es' ? 'Inscríbete aquí' : 'Sign up here') + '</a>'));
+    }
     function begin() {
       var v = PREVIEW ? '0' : inp.value.trim();
       if (!/^\d{1,12}$/.test(v)) { S.msg = t('idbad'); S.msgCls = 'err'; render(); return; }
