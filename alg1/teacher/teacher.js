@@ -4,19 +4,20 @@
   var SITE = location.href.replace(/teacher\/[^\/]*([?#].*)?$/, '');
   // Keep in sync with DC_PAGES in DilloClimb_Code.gs
   var PAGES = [
+    { day: 1, en: 'Trail Training (warm-up)', path: 'trailtraining/' },
     { day: 1, en: 'Base Camp (pre-test)', path: 'basecamp/' },
-    { day: 2, en: 'Trail marker 1', path: 'day02/trailmarker/', ext: 'day02/extension/' },
-    { day: 3, en: 'Trail marker 2', path: 'day03/trailmarker/', ext: 'day03/extension/' },
-    { day: 4, en: 'Trail marker 3', path: 'day04/trailmarker/', ext: 'day04/extension/' },
-    { day: 5, en: 'Trail marker 4', path: 'day05/trailmarker/', ext: 'day05/extension/' },
-    { day: 6, en: 'Trail marker 5', path: 'day06/trailmarker/', ext: 'day06/extension/' },
+    { day: 2, en: 'Trail marker 1', path: 'day02/trailmarker/', ext: 'day02/extension/', sort: 'day02/cardsort/' },
+    { day: 3, en: 'Trail marker 2', path: 'day03/trailmarker/', ext: 'day03/extension/', sort: 'day03/cardsort/' },
+    { day: 4, en: 'Trail marker 3', path: 'day04/trailmarker/', ext: 'day04/extension/', sort: 'day04/cardsort/' },
+    { day: 5, en: 'Trail marker 4', path: 'day05/trailmarker/', ext: 'day05/extension/', sort: 'day05/cardsort/' },
+    { day: 6, en: 'Trail marker 5', path: 'day06/trailmarker/', ext: 'day06/extension/', sort: 'day06/cardsort/' },
     { day: 7, en: 'Ridge check 1', path: 'ridgecheck1/' },
-    { day: 8, en: 'Trail marker 6', path: 'day08/trailmarker/', ext: 'day08/extension/' },
-    { day: 9, en: 'Trail marker 7', path: 'day09/trailmarker/', ext: 'day09/extension/' },
-    { day: 10, en: 'Trail marker 8', path: 'day10/trailmarker/', ext: 'day10/extension/' },
-    { day: 11, en: 'Trail marker 9', path: 'day11/trailmarker/', ext: 'day11/extension/' },
-    { day: 12, en: 'Trail marker 10', path: 'day12/trailmarker/', ext: 'day12/extension/' },
-    { day: 13, en: 'Trail marker 11', path: 'day13/trailmarker/', ext: 'day13/extension/' },
+    { day: 8, en: 'Trail marker 6', path: 'day08/trailmarker/', ext: 'day08/extension/', sort: 'day08/cardsort/' },
+    { day: 9, en: 'Trail marker 7', path: 'day09/trailmarker/', ext: 'day09/extension/', sort: 'day09/cardsort/' },
+    { day: 10, en: 'Trail marker 8', path: 'day10/trailmarker/', ext: 'day10/extension/', sort: 'day10/cardsort/' },
+    { day: 11, en: 'Trail marker 9', path: 'day11/trailmarker/', ext: 'day11/extension/', sort: 'day11/cardsort/' },
+    { day: 12, en: 'Trail marker 10', path: 'day12/trailmarker/', ext: 'day12/extension/', sort: 'day12/cardsort/' },
+    { day: 13, en: 'Trail marker 11', path: 'day13/trailmarker/', ext: 'day13/extension/', sort: 'day13/cardsort/' },
     { day: 14, en: 'Ridge check 2', path: 'ridgecheck2/' },
     { day: 15, en: 'Summit (post-test)', path: 'summit/' }
   ];
@@ -33,7 +34,7 @@
   function qr(u) { try { var c = qrcode(0, 'M'); c.addData(u); c.make(); return c.createSvgTag(3, 2); } catch (e) { return ''; } }
   function drawLinks() {
     var h = '';
-    PAGES.forEach(function (p) { [[p.en, p.path]].concat(p.ext ? [[p.en + ' · extension', p.ext]] : []).forEach(function (r) { var u = link(r[1]);
+    PAGES.forEach(function (p) { [[p.en, p.path]].concat(p.ext ? [[p.en + ' · extension', p.ext]] : []).concat(p.sort ? [['Day ' + p.day + ' · digital card sort', p.sort]] : []).forEach(function (r) { var u = link(r[1]);
       h += '<tr><td>' + p.day + '</td><td>' + esc(r[0]) + '</td><td><input type="text" readonly value="' + esc(u) + '" onclick="this.select()" aria-label="Link for ' + esc(r[0]) + '"></td><td class="qr">' + qr(u) + '</td></tr>'; }); });
     $('links').innerHTML = h;
   }
