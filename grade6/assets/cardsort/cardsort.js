@@ -3,7 +3,7 @@
 (function () {
   var D = window.CS;
   var T = {
-    en: { sub: 'Grade 7 · Day ' + D.day + ' · Digital card sort', blue: 'Blue cards', tray: 'Tan cards', trayNote: 'Drag a tan card onto its match, or tap a card and then tap a box.',
+    en: { sub: 'Grade 6 · Day ' + D.day + ' · Digital card sort', blue: 'Blue cards', tray: 'Tan cards', trayNote: 'Drag a tan card onto its match, or tap a card and then tap a box.',
       extras: 'Extra cards (no match)', extrasNote: 'Two tan cards have no match. Put them here.', drop: 'Drop the match here', dropX: 'Drop an extra card here',
       check: 'Check my matches', reset: 'Start over', emptyTray: 'All cards are placed. Press Check.',
       good: function (n) { return n + ' of 8 cards are right. The cards that went back to the tray need another look.'; },
@@ -11,7 +11,7 @@
       doneT: 'Sort complete!', doneS: function (k) { return 'You found every match and both trap cards' + (k > 1 ? ' in ' + k + ' checks.' : ' on the first check!'); },
       next: 'Now fill in your recording sheet with your partner. Write how you knew each match.', review: 'Trail notes: every match', card: 'Blue card', match: 'Match', why: 'How', trapRow: 'Trap card',
       lab: 'DILLO CLIMB · DAY ' + D.day, again: 'Do it again (shuffled)' },
-    es: { sub: 'Grado 7 · Día ' + D.day + ' · Clasificación digital de tarjetas', blue: 'Tarjetas azules', tray: 'Tarjetas color café', trayNote: 'Arrastra una tarjeta color café a su pareja, o toca una tarjeta y luego toca un recuadro.',
+    es: { sub: 'Grado 6 · Día ' + D.day + ' · Clasificación digital de tarjetas', blue: 'Tarjetas azules', tray: 'Tarjetas color café', trayNote: 'Arrastra una tarjeta color café a su pareja, o toca una tarjeta y luego toca un recuadro.',
       extras: 'Tarjetas que sobran (sin pareja)', extrasNote: 'Dos tarjetas color café no tienen pareja. Ponlas aquí.', drop: 'Suelta la pareja aquí', dropX: 'Suelta aquí una tarjeta que sobra',
       check: 'Revisar mis parejas', reset: 'Empezar de nuevo', emptyTray: 'Ya colocaste todas las tarjetas. Presiona Revisar.',
       good: function (n) { return n + ' de 8 tarjetas están bien. Las tarjetas que regresaron necesitan otra mirada.'; },
