@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dillo Climb · Grade 3 · Reteach sandboxes</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="sandbox.css">
+</head><body><div id="app"></div>
+<script>
+(function(){
+var C=[{"tm": 1, "day": 2, "en": "Place Value Pines", "es": "Pinos del valor posicional", "ten": "Place value, comparing and rounding whole numbers", "tes": "Valor posicional, comparar y redondear números enteros"}, {"tm": 2, "day": 3, "en": "Combine Canyon", "es": "Cañón de sumas y restas", "ten": "Adding and subtracting within 1,000", "tes": "Sumar y restar hasta 1,000"}, {"tm": 3, "day": 4, "en": "Array Arches", "es": "Arcos de arreglos", "ten": "Multiplying with arrays and equal groups", "tes": "Multiplicar con arreglos y grupos iguales"}, {"tm": 4, "day": 5, "en": "Share Creek", "es": "Arroyo de repartos", "ten": "Dividing and sharing equally", "tes": "Dividir y repartir en partes iguales"}, {"tm": 5, "day": 6, "en": "Pattern Point", "es": "Mirador de patrones", "ten": "Patterns in tables, even and odd numbers", "tes": "Patrones en tablas, números pares e impares"}, {"tm": 6, "day": 8, "en": "Fraction Falls", "es": "Cascada de fracciones", "ten": "Fractions, number lines and equivalent fractions", "tes": "Fracciones, rectas numéricas y fracciones equivalentes"}, {"tm": 7, "day": 9, "en": "Compare Crossing", "es": "Cruce de comparaciones", "ten": "Comparing fractions and sharing fairly", "tes": "Comparar fracciones y repartir en partes iguales"}, {"tm": 8, "day": 10, "en": "Area Meadow", "es": "Pradera del área", "ten": "Area of rectangles and composite figures", "tes": "Área de rectángulos y figuras compuestas"}, {"tm": 9, "day": 11, "en": "Perimeter Peak", "es": "Pico del perímetro", "ten": "Perimeter, elapsed time, liquid volume and weight", "tes": "Perímetro, tiempo transcurrido, volumen líquido y peso"}, {"tm": 10, "day": 12, "en": "Shape Quarry", "es": "Cantera de figuras", "ten": "2-D and 3-D figures and quadrilaterals", "tes": "Figuras de 2 y 3 dimensiones y cuadriláteros"}, {"tm": 11, "day": 13, "en": "Market Mesa", "es": "Meseta del mercado", "ten": "Data displays, coins and bills, income and saving", "tes": "Gráficas de datos, monedas y billetes, ingresos y ahorro"}];
+var L='en'; try{ L=localStorage.getItem('dillo-lang')||'en'; }catch(e){}
+function draw(){
+  var es=L==='es';
+  document.documentElement.lang=L;
+  var h='<header class="top"><div class="brand"><img src="img/logo.png" alt="" height="44"><div><div class="bt">Dillo Climb</div><div class="bs">'+(es?'Grado 3 · Práctica guiada (sandbox)':'Grade 3 · Reteach sandboxes')+'</div></div></div>'+
+   '<div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+!es+'">English</button> <button data-l="es" aria-pressed="'+es+'">Español</button></div></header><main>'+
+   '<section class="card hero"><img src="img/cumbre-climbing.png" alt=""><div><h1>'+(es?'Prácticas guiadas':'Reteach sandboxes')+'</h1><p>'+(es?'Escoge la Marca del sendero que quieres practicar. Cada práctica tiene un modelo para explorar, un ejemplo resuelto, problemas con pistas y una prueba de preparación.':'Pick the Trail marker you want to practice. Each sandbox has a model to explore, a worked example, problems with hints and a ready check.')+'</p>'+
+   '<div class="note">'+(es?'Solo práctica. No hay puntos y no se envía nada a tu maestro.':'Practice only. No points, and nothing is sent to your teacher.')+'</div></div></section><div class="hub">'+
+   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero del Día '+c.day:'Day '+c.day+' Trail marker')+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
+   '</div><div class="foot">'+(es?'Dillo Climb · Grado 3 · ejercicios originales':'Dillo Climb · Grade 3 · original practice items')+'</div></main>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try{localStorage.setItem('dillo-lang',L);}catch(e){} draw(); }; });
+}
+draw();
+})();
+</script></body></html>
