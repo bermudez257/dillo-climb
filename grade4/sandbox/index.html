@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dillo Climb · Grade 4 · Reteach sandboxes</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="sandbox.css">
+</head><body><div id="app"></div>
+<script>
+(function(){
+var C=[{"tm": 1, "day": 2, "en": "Digit Dunes", "es": "Dunas de dígitos", "ten": "Place value, expanded form, comparing and rounding", "tes": "Valor posicional, forma desarrollada, comparar y redondear"}, {"tm": 2, "day": 3, "en": "Decimal Dock", "es": "Muelle de decimales", "ten": "Decimals, fractions and number lines", "tes": "Decimales, fracciones y rectas numéricas"}, {"tm": 3, "day": 4, "en": "Fraction Fork", "es": "Bifurcación de fracciones", "ten": "Unit fractions, equivalent fractions and comparing", "tes": "Fracciones unitarias, fracciones equivalentes y comparar"}, {"tm": 4, "day": 5, "en": "Sum Springs", "es": "Manantial de sumas", "ten": "Adding and subtracting fractions, whole numbers and decimals", "tes": "Sumar y restar fracciones, números enteros y decimales"}, {"tm": 5, "day": 6, "en": "Product Peak", "es": "Pico de productos", "ten": "Multiplying and one- and two-step problems", "tes": "Multiplicar y problemas de uno y dos pasos"}, {"tm": 6, "day": 8, "en": "Quotient Cove", "es": "Caleta de cocientes", "ten": "Dividing and multi-step problems", "tes": "Dividir y problemas de varios pasos"}, {"tm": 7, "day": 9, "en": "Profit Pass", "es": "Paso de ganancias", "ten": "Patterns, tables and money", "tes": "Patrones, tablas y dinero"}, {"tm": 8, "day": 10, "en": "Measure Meadow", "es": "Pradera de medidas", "ten": "Perimeter, area and measurement", "tes": "Perímetro, área y medición"}, {"tm": 9, "day": 11, "en": "Line Lookout", "es": "Mirador de rectas", "ten": "Lines, angles and figures", "tes": "Rectas, ángulos y figuras"}, {"tm": 10, "day": 12, "en": "Angle Arch", "es": "Arco de ángulos", "ten": "Measuring and finding angles", "tes": "Medir y hallar ángulos"}, {"tm": 11, "day": 13, "en": "Data Den", "es": "Guarida de datos", "ten": "Frequency tables, dot plots and stem-and-leaf plots", "tes": "Tablas de frecuencias, diagramas de puntos y de tallo y hojas"}];
+var L='en'; try{ L=localStorage.getItem('dillo-lang')||'en'; }catch(e){}
+function draw(){
+  var es=L==='es';
+  document.documentElement.lang=L;
+  var h='<header class="top"><div class="brand"><img src="img/logo.png" alt="" height="44"><div><div class="bt">Dillo Climb</div><div class="bs">'+(es?'Grado 4 · Práctica guiada (sandbox)':'Grade 4 · Reteach sandboxes')+'</div></div></div>'+
+   '<div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+!es+'">English</button> <button data-l="es" aria-pressed="'+es+'">Español</button></div></header><main>'+
+   '<section class="card hero"><img src="img/cumbre-climbing.png" alt=""><div><h1>'+(es?'Prácticas guiadas':'Reteach sandboxes')+'</h1><p>'+(es?'Escoge la Marca del sendero que quieres practicar. Cada práctica tiene un modelo para explorar, un ejemplo resuelto, problemas con pistas y una prueba de preparación.':'Pick the Trail marker you want to practice. Each sandbox has a model to explore, a worked example, problems with hints and a ready check.')+'</p>'+
+   '<div class="note">'+(es?'Solo práctica. No hay puntos y no se envía nada a tu maestro.':'Practice only. No points, and nothing is sent to your teacher.')+'</div></div></section><div class="hub">'+
+   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero del Día '+c.day:'Day '+c.day+' Trail marker')+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
+   '</div><div class="foot">'+(es?'Dillo Climb · Grado 4 · ejercicios originales':'Dillo Climb · Grade 4 · original practice items')+'</div></main>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try{localStorage.setItem('dillo-lang',L);}catch(e){} draw(); }; });
+}
+draw();
+})();
+</script></body></html>

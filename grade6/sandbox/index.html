@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dillo Climb · Grade 6 · Reteach sandboxes</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="sandbox.css">
+</head><body><div id="app"></div>
+<script>
+(function(){
+var C=[{"tm": 1, "day": 2, "en": "Integer Icefall", "es": "Cascada de hielo de enteros", "ten": "Ordering rational numbers and integer operations", "tes": "Ordenar números racionales y operaciones con enteros"}, {"tm": 2, "day": 3, "en": "Fraction Ford", "es": "Vado de fracciones", "ten": "Multiplying and dividing fractions and decimals", "tes": "Multiplicar y dividir fracciones y decimales"}, {"tm": 3, "day": 4, "en": "Expression Outpost", "es": "Puesto de expresiones", "ten": "Order of operations, exponents and properties", "tes": "Orden de las operaciones, exponentes y propiedades"}, {"tm": 4, "day": 5, "en": "Ratio Ridge", "es": "Cresta de razones", "ten": "Ratios, rates and unit conversion", "tes": "Razones, tasas y conversión de unidades"}, {"tm": 5, "day": 6, "en": "Percent Plateau", "es": "Meseta de porcentajes", "ten": "Fractions, decimals and percents", "tes": "Fracciones, decimales y porcentajes"}, {"tm": 6, "day": 8, "en": "Balance Boulder", "es": "Roca del equilibrio", "ten": "One-step equations and inequalities", "tes": "Ecuaciones y desigualdades de un paso"}, {"tm": 7, "day": 9, "en": "Quadrant Crest", "es": "Cresta del cuadrante", "ten": "Relationships and the coordinate plane", "tes": "Relaciones y el plano de coordenadas"}, {"tm": 8, "day": 10, "en": "Area Arroyo", "es": "Arroyo del área", "ten": "Area, volume and triangles", "tes": "Área, volumen y triángulos"}, {"tm": 9, "day": 11, "en": "Data Dunes", "es": "Dunas de datos", "ten": "Data displays and statistical questions", "tes": "Gráficas de datos y preguntas estadísticas"}, {"tm": 10, "day": 12, "en": "Median Meadow", "es": "Pradera de la mediana", "ten": "Center, spread and shape of data", "tes": "Centro, dispersión y forma de los datos"}, {"tm": 11, "day": 13, "en": "Checkbook Canyon", "es": "Cañón de la chequera", "ten": "Percent bar graphs and money sense", "tes": "Gráficas de barra de porcentajes y finanzas personales"}];
+var L='en'; try{ L=localStorage.getItem('dillo-lang')||'en'; }catch(e){}
+function draw(){
+  var es=L==='es';
+  document.documentElement.lang=L;
+  var h='<header class="top"><div class="brand"><img src="img/logo.png" alt="" height="44"><div><div class="bt">Dillo Climb</div><div class="bs">'+(es?'Grado 6 · Práctica guiada (sandbox)':'Grade 6 · Reteach sandboxes')+'</div></div></div>'+
+   '<div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+!es+'">English</button> <button data-l="es" aria-pressed="'+es+'">Español</button></div></header><main>'+
+   '<section class="card hero"><img src="img/cumbre-climbing.png" alt=""><div><h1>'+(es?'Prácticas guiadas':'Reteach sandboxes')+'</h1><p>'+(es?'Escoge la Marca del sendero que quieres practicar. Cada práctica tiene un modelo para explorar, un ejemplo resuelto, problemas con pistas y una prueba de preparación.':'Pick the Trail marker you want to practice. Each sandbox has a model to explore, a worked example, problems with hints and a ready check.')+'</p>'+
+   '<div class="note">'+(es?'Solo práctica. No hay puntos y no se envía nada a tu maestro.':'Practice only. No points, and nothing is sent to your teacher.')+'</div></div></section><div class="hub">'+
+   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero del Día '+c.day:'Day '+c.day+' Trail marker')+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
+   '</div><div class="foot">'+(es?'Dillo Climb · Grado 6 · ejercicios originales':'Dillo Climb · Grade 6 · original practice items')+'</div></main>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try{localStorage.setItem('dillo-lang',L);}catch(e){} draw(); }; });
+}
+draw();
+})();
+</script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dillo Climb · Grade 7 · Reteach sandboxes</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/fonts.css"><link rel="stylesheet" href="sandbox.css">
+</head><body><div id="app"></div>
+<script>
+(function(){
+var C=[{"tm": 1, "day": 2, "en": "Rational Rapids", "es": "Rápidos racionales", "ten": "Rational number operations", "tes": "Operaciones con números racionales"}, {"tm": 2, "day": 3, "en": "Unit Rate Rise", "es": "Subida de la tasa unitaria", "ten": "Unit rates, constant rate and y = mx + b", "tes": "Tasas unitarias, razón constante y y = mx + b"}, {"tm": 3, "day": 4, "en": "Percent Peak", "es": "Pico del porcentaje", "ten": "Percent problems and percent change", "tes": "Problemas de porcentaje y cambio porcentual"}, {"tm": 4, "day": 5, "en": "Two-Step Trail", "es": "Sendero de dos pasos", "ten": "Two-step equations and inequalities", "tes": "Ecuaciones y desigualdades de dos pasos"}, {"tm": 5, "day": 6, "en": "Chance Crossing", "es": "Cruce del azar", "ten": "Probability and predictions", "tes": "Probabilidad y predicciones"}, {"tm": 6, "day": 8, "en": "Scale Lookout", "es": "Mirador de la escala", "ten": "Similar figures, scale drawings and unit conversions", "tes": "Figuras semejantes, dibujos a escala y conversiones de unidades"}, {"tm": 7, "day": 9, "en": "Circle Cirque", "es": "Circo de los círculos", "ten": "Circumference and area of circles", "tes": "Circunferencia y área de círculos"}, {"tm": 8, "day": 10, "en": "Composite Cliffs", "es": "Acantilados compuestos", "ten": "Area of composite figures and angle equations", "tes": "Área de figuras compuestas y ecuaciones con ángulos"}, {"tm": 9, "day": 11, "en": "Pyramid Pass", "es": "Paso de la pirámide", "ten": "Volume and surface area of prisms and pyramids", "tes": "Volumen y área de la superficie de prismas y pirámides"}, {"tm": 10, "day": 12, "en": "Box Plot Basin", "es": "Cuenca de los diagramas de caja", "ten": "Comparing data, samples and inferences", "tes": "Comparar datos, muestras e inferencias"}, {"tm": 11, "day": 13, "en": "Budget Bluff", "es": "Risco del presupuesto", "ten": "Graphs, taxes, budgets and interest", "tes": "Gráficas, impuestos, presupuestos e interés"}];
+var L='en'; try{ L=localStorage.getItem('dillo-lang')||'en'; }catch(e){}
+function draw(){
+  var es=L==='es';
+  document.documentElement.lang=L;
+  var h='<header class="top"><div class="brand"><img src="img/logo.png" alt="" height="44"><div><div class="bt">Dillo Climb</div><div class="bs">'+(es?'Grado 7 · Práctica guiada (sandbox)':'Grade 7 · Reteach sandboxes')+'</div></div></div>'+
+   '<div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="'+!es+'">English</button> <button data-l="es" aria-pressed="'+es+'">Español</button></div></header><main>'+
+   '<section class="card hero"><img src="img/cumbre-climbing.png" alt=""><div><h1>'+(es?'Prácticas guiadas':'Reteach sandboxes')+'</h1><p>'+(es?'Escoge la Marca del sendero que quieres practicar. Cada práctica tiene un modelo para explorar, un ejemplo resuelto, problemas con pistas y una prueba de preparación.':'Pick the Trail marker you want to practice. Each sandbox has a model to explore, a worked example, problems with hints and a ready check.')+'</p>'+
+   '<div class="note">'+(es?'Solo práctica. No hay puntos y no se envía nada a tu maestro.':'Practice only. No points, and nothing is sent to your teacher.')+'</div></div></section><div class="hub">'+
+   C.map(function(c){ return '<a href="tm'+c.tm+'/"><div class="k">'+(es?'Marca del sendero del Día '+c.day:'Day '+c.day+' Trail marker')+'</div><div class="n">'+(es?c.es:c.en)+'</div><div>'+(es?c.tes:c.ten)+'</div></a>'; }).join('')+
+   '</div><div class="foot">'+(es?'Dillo Climb · Grado 7 · ejercicios originales':'Dillo Climb · Grade 7 · original practice items')+'</div></main>';
+  document.getElementById('app').innerHTML=h;
+  document.querySelectorAll('.lang button').forEach(function(b){ b.onclick=function(){ L=b.getAttribute('data-l'); try{localStorage.setItem('dillo-lang',L);}catch(e){} draw(); }; });
+}
+draw();
+})();
+</script></body></html>
