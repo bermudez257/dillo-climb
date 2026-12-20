@@ -204,7 +204,7 @@
   function qtext(body, html) { body.appendChild(el('p', { 'class': 'q' }, html)); }
 
   function mc(it, tx, body) {
-    qtext(body, tx.q); var opts = tx.opts || it.opts, box = el('div', { 'class': 'opts', role: 'radiogroup' });
+    qtext(body, tx.q); dataTable(it, tx, body); var opts = tx.opts || it.opts, box = el('div', { 'class': 'opts', role: 'radiogroup' });
     opts.forEach(function (o, k) { var id = 'o' + it.n + '_' + k;
       var lab = el('label', { 'class': 'opt', 'for': id }); var r = el('input', { type: 'radio', name: 'q' + it.n, id: id });
       r.checked = S.ans[it.n] === k; r.onchange = function () { setAns(it, k); };
@@ -447,7 +447,7 @@
     var s = sv('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'number line from ' + L.min + ' to ' + L.max });
     s.appendChild(sv('line', { x1: 8, y1: 50, x2: W - 8, y2: 50, stroke: '#1c2541', 'stroke-width': 2 }));
     s.appendChild(sv('path', { d: 'M8 50 l12 -7 v14 z M' + (W - 8) + ' 50 l-12 -7 v14 z', fill: '#1c2541' }));
-    for (var k = 0; k <= n; k++) { var big = k % 10 === 0, half = k % 5 === 0;
+    for (var k = 0; k <= n; k++) { var big = L.step >= 1 || k % 10 === 0, half = k % 5 === 0;
       s.appendChild(sv('line', { x1: X(k), y1: big ? 38 : (half ? 41 : 44), x2: X(k), y2: big ? 62 : (half ? 59 : 56), stroke: '#1c2541', 'stroke-width': big ? 2 : 1.2 }));
       if (big) { var lb = sv('text', { x: X(k), y: 84, 'font-size': 15, 'text-anchor': 'middle', fill: '#1c2541' }); lb.textContent = Math.round(L.min + k * L.step); s.appendChild(lb); } }
     if (cur != null) { var kk = Math.round((cur - L.min) / L.step); s.appendChild(sv('circle', { cx: X(kk), cy: 50, r: 9, fill: '#f28a2e', stroke: '#1c2541', 'stroke-width': 2.5 })); }
