@@ -1,0 +1,99 @@
+:root{--navy:#1c2541;--blue:#2f4fa2;--org:#f28a2e;--sage:#6f9a6b;--lime:#f5ebd7;--tan:#c79a6b;--line:#d9cdb4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lime);color:var(--navy);font-family:Lexend,Arial,sans-serif;font-size:18px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-bottom:4px solid var(--org)}
+.brand{display:flex;align-items:center;gap:10px}
+.bt{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:22px;line-height:1}
+.bs{font-size:14px;color:#444}
+.lang button{border:2px solid var(--navy);background:#fff;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:44px}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+main{max-width:920px;margin:0 auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(28,37,65,.15)}
+h1,h2{font-family:Fredoka,Arial,sans-serif;margin:0 0 10px}
+h1{font-size:32px}h2{font-size:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 22px;border-radius:12px;border:2px solid var(--navy);background:#fff;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--org);border-color:var(--org);color:var(--navy)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.idin{font-size:28px;width:220px;padding:8px 12px;border:2px solid var(--navy);border-radius:10px;letter-spacing:2px}
+.err{color:#a1300b;font-weight:600}
+.ok{color:#2e5a2b;font-weight:600}
+.muted{color:#555;font-size:15px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qnum{font-family:Fredoka,Arial,sans-serif;font-weight:700;font-size:22px}
+.chip{display:inline-block;background:#dfe6f6;border:1px solid var(--blue);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
+.tip{background:#fff7ee;border-left:0;border:1px dashed var(--org);border-radius:10px;padding:8px 12px;font-size:15px;margin:10px 0 16px}
+.q{font-size:19px;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px;background:#fff}
+.opt:has(input:checked){border-color:var(--blue);background:#eef2fb}
+.opt input{width:22px;height:22px;accent-color:var(--blue)}
+.inline-q{font-size:20px;line-height:2.4}
+.inline-q select{font-size:18px;padding:4px 8px;border:2px solid var(--blue);border-radius:8px;background:#fff;min-height:40px}
+.ti{font-size:22px;width:180px;padding:8px 12px;border:2px solid var(--navy);border-radius:10px}
+table.data{border-collapse:collapse;margin:6px 0 14px}
+table.data td,table.data th{border:1px solid var(--navy);padding:6px 14px;text-align:center}
+table.data th{background:var(--lime)}
+table.grid{border-collapse:collapse;width:100%}
+table.grid th,table.grid td{border:1px solid var(--line);padding:8px;text-align:center}
+table.grid thead th{background:var(--lime)}
+table.grid input{width:24px;height:24px;accent-color:var(--blue)}
+.pool,.box,.slot{border:2px dashed var(--tan);border-radius:12px;padding:10px;min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fffdf8}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.boxl{font-family:Fredoka,Arial,sans-serif;font-weight:600;margin-bottom:4px}
+.tile{border:2px solid var(--navy);background:#fff;border-radius:10px;padding:8px 14px;cursor:grab;min-height:44px;font-size:18px}
+.tile.sel{background:var(--navy);color:#fff}
+.drop-hint{outline:3px solid var(--org)}
+.eq{font-size:22px;line-height:2.6}
+.slot{display:inline-flex;min-width:120px;min-height:52px;vertical-align:middle;margin:0 4px;padding:4px;justify-content:center}
+.tool{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.tool svg{background:#fff;border:2px solid var(--navy);border-radius:8px;touch-action:none;max-width:100%;height:auto}
+.toolbar{display:flex;flex-direction:column;gap:8px;min-width:180px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--navy);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.map button:not(.btn){width:40px;height:40px;border-radius:8px;border:2px solid var(--navy);background:#fff;cursor:pointer;font-weight:600}
+.map button.done:not(.btn){background:var(--sage);border-color:var(--sage);color:#fff}
+.map button.cur{outline:3px solid var(--org)}
+.res{width:100%;border-collapse:collapse;margin-top:10px}
+.res td,.res th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+.l0{background:#fde6cf;border:1px solid var(--org)}.l1{background:#dfe6f6;border:1px solid var(--blue)}.l2{background:#dcebd9;border:1px solid var(--sage)}
+.big{font-family:Fredoka,Arial,sans-serif;font-size:44px;font-weight:700}
+@media (max-width:600px){.boxes{grid-template-columns:1fr}.card{padding:16px}body{font-size:17px}}
+
+/* Stacked fractions (Dillo Climb rule: never slash fractions) */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;margin:0 .08em}
+.fr>span{display:block;padding:0 .12em}
+.fr>span:first-child{border-bottom:.07em solid currentColor}
+sup.sf{font-size:70%;vertical-align:baseline;line-height:1}
+sup.sf .fr{vertical-align:1.5em;margin:0 0 0 .04em}
+/* result labels are not buttons */
+.res .pill{background:none;border:0;padding:0;border-radius:0;cursor:default}.res .pill.l2{color:#2f5a2c}.res .pill.l0{color:#a1300b}.res .pill.l1{color:#2f4fa2}
+
+/* student ID bar (always visible after the start screen) */
+.idbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;width:max-content;margin:0 0 10px auto;background:#1c2541;color:#fff;border-radius:999px;padding:5px 14px;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.2)}.idbar b{font-family:Fredoka,Arial,sans-serif;font-size:18px;letter-spacing:.5px;color:#f5ebd7}
+
+/* Grade 8 */
+.rad{text-decoration:overline}
+.fig{margin:6px 0 12px;max-width:100%;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+
+/* Grade 7 */
+[data-r]:focus{outline:3px solid #f28a2e;outline-offset:2px}
+.tool.fig svg{width:100%;max-width:640px;height:auto}
+.fig svg{min-width:240px}
+
+/* Grade 6 */
+sup.supsel select{font-size:.8em;vertical-align:super;padding:1px 2px}
+
+/* Grade 5 */
+.tool svg rect[role=button]:focus{outline:3px solid #f28a2e;outline-offset:-3px}
+
+/* Grade 3 */
+.fig svg,.tool svg{max-width:100%;height:auto}
