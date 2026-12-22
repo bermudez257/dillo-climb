@@ -89,7 +89,7 @@
       '<div style="font-weight:600">' + t('yourId') + '</div><div class="big" style="font-size:72px;line-height:1.1;letter-spacing:4px">' + esc(d.id) + '</div><p style="margin:6px 0 0">' + t('write') + '</p>'));
     c.appendChild(el('p', null, t('yourNick') + ': <b>' + esc(d.nick) + '</b><br><span class="muted">' + t('waits') + esc(d.id) + '.</span>'));
     var row = el('div', { 'class': 'row' });
-    var bc = el('a', { 'class': 'btn pri', href: '../basecamp/?' + new URLSearchParams(Object.assign({ s: SERVER, id: String(d.id) }, es ? { lang: 'es' } : {})).toString(), style: 'text-decoration:none' }, t('start'));
+    var bc = el('a', { 'class': 'btn pri', href: '../basecamp/?' + new URLSearchParams(Object.assign({ s: SERVER, id: String(d.id) }, es ? { lang: 'es' } : {})).toString() + location.hash, style: 'text-decoration:none' }, t('start'));
     var again = el('button', { 'class': 'btn', type: 'button' }, t('another'));
     again.onclick = function () { S.done = null; S.f = {}; S.msg = ''; render(); };
     row.appendChild(bc); row.appendChild(again); c.appendChild(row);

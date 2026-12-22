@@ -30,9 +30,19 @@
   });
 
   // ---- class links
-  function link(path) { var q = [], s = $('srv').value.trim(); if (s) q.push('s=' + encodeURIComponent(s)); if ($('es').checked) q.push('lang=es'); return SITE + path + (q.length ? '?' + q.join('&') : ''); }
+  // Exit tickets and tests open only with a purchase code, carried after # in the link.
+  var DAYS = window.DC_CODE_DAYS, GRADE = window.DC_GRADE;
+  function codes() { return $('code').value.toUpperCase().split(/[\s,;]+/).filter(function (c) { return new RegExp('^' + GRADE + '-(' + Object.keys(DAYS).join('|') + ')(-[2-9A-Z]{4}){3}$').test(c); }); }
+  function codeFor(path) {
+    if (/cardsort|trailtraining|sandbox/.test(path)) return '';
+    var m = /^day(\d\d)/.exec(path), d = m ? Number(m[1]) : { 'basecamp/': 1, 'ridgecheck1/': 7, 'ridgecheck2/': 14, 'summit/': 15 }[path], hit = '';
+    codes().forEach(function (c) { if (DAYS[c.split('-')[1]].indexOf(d) >= 0 && (!hit || /-DAY2-/.test(hit))) hit = c; });
+    return hit ? '#k=' + hit : '';
+  }
+  function link(path) { var q = [], s = $('srv').value.trim(); if (s) q.push('s=' + encodeURIComponent(s)); if ($('es').checked) q.push('lang=es'); return SITE + path + (q.length ? '?' + q.join('&') : '') + codeFor(path); }
   function qr(u) { try { var c = qrcode(0, 'M'); c.addData(u); c.make(); return c.createSvgTag(3, 2); } catch (e) { return ''; } }
   function drawLinks() {
+    $('codemsg').textContent = codes().length ? '\u2713 Your code is in the links below.' : 'Without your code, students can\u2019t open the exit tickets and tests.'; $('codemsg').className = codes().length ? 'ok' : 'err';
     var h = '';
     PAGES.forEach(function (p) { [[p.en, p.path]].concat(p.ext ? [[p.en + ' · extension', p.ext]] : []).concat(p.sort ? [['Day ' + p.day + ' · digital card sort', p.sort]] : []).forEach(function (r) { var u = link(r[1]);
       h += '<tr><td>' + p.day + '</td><td>' + esc(r[0]) + '</td><td><input type="text" readonly value="' + esc(u) + '" onclick="this.select()" aria-label="Link for ' + esc(r[0]) + '"></td><td class="qr">' + qr(u) + '</td></tr>'; }); });
@@ -40,6 +50,8 @@
   }
   try { $('srv').value = localStorage.getItem('dc-srv') || ''; } catch (e) {}
   $('srv').oninput = function () { try { localStorage.setItem('dc-srv', $('srv').value.trim()); } catch (e) {} drawLinks(); };
+  try { $('code').value = localStorage.getItem('dc-codes-' + GRADE) || ''; } catch (e) {}
+  $('code').oninput = function () { try { localStorage.setItem('dc-codes-' + GRADE, $('code').value.trim()); } catch (e) {} drawLinks(); };
   $('es').onchange = drawLinks; $('printLinks').onclick = function () { window.print(); };
   drawLinks();
 

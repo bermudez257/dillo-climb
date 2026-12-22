@@ -1,27 +1,2 @@
-/* Dillo Climb · Algebra I · Day 4 Trail marker · 4 items, 4 TEI types.
-   Bundle 3: A.3B (readiness), A.3A, A.12A, A.12B. Original items (c) Dillo Climb. */
-var BC_ITEMS = [
- { n:1, tm:3, teks:"A.3B", type:"text",
-   graph:{ fn:"18-2*x", dom:[0,9], xmin:-1, xmax:10, ymin:-3, ymax:21, xstep:1, ystep:2, pts:[[0,18],[3,12],[6,6],[9,0]],
-     xl:"Time (hours)", xles:"Tiempo (horas)", yl:"Height (cm)", yles:"Altura (cm)",
-     label:"Height of a candle as it burns", labeles:"Altura de una vela mientras se quema" },
-   en:{ q:"The graph shows the height of a candle as it burns. What is the rate of change of the candle's height, in centimeters per hour?" },
-   es:{ q:"La gráfica muestra la altura de una vela mientras se quema. ¿Cuál es la razón de cambio de la altura de la vela, en centímetros por hora?" },
-   answer:-2 },
- { n:2, tm:3, teks:"A.3B", type:"inline",
-   en:{ q:"A plumber charges C = 65h + 40 dollars for h hours of work. Choose from each drop-down menu to complete the sentence.",
-        parts:["The rate of change is ",{opts:["40","65","105"]}," dollars ",{opts:["per hour","per job","per dollar"]},"."] },
-   es:{ q:"Un plomero cobra C = 65h + 40 dólares por h horas de trabajo. Elige de cada menú desplegable para completar la oración.",
-        parts:["La razón de cambio es ",{opts:["40","65","105"]}," dólares ",{opts:["por hora","por trabajo","por dólar"]},"."] },
-   answer:[1,0], byIndex:true },
- { n:3, tm:3, teks:"A.12B", type:"grid",
-   en:{ q:"f(x) = −2x + 7. Choose the value for each row. Choose one answer in each row." },
-   es:{ q:"f(x) = −2x + 7. Elige el valor de cada fila. Elige una respuesta en cada fila." },
-   rows:["f(−3)","f(0)","f(4)","x when f(x) = 1"], cols:["−1","3","7","13"], answer:[3,2,0,1] },
- { n:4, tm:3, teks:"A.12A", type:"multi",
-   en:{ q:"Select ALL the relations that are functions.",
-        opts:["{(1, 4), (2, 4), (3, 4)}","{(2, 1), (2, 5), (3, 7)}","y = 3x − 8","x = 6","Each student → that student's ID number"] },
-   es:{ q:"Selecciona TODAS las relaciones que son funciones.",
-        opts:["{(1, 4), (2, 4), (3, 4)}","{(2, 1), (2, 5), (3, 7)}","y = 3x − 8","x = 6","Cada estudiante → su número de estudiante"] },
-   answer:[0,2,4] }
-];
+/* Dillo Climb. Questions open with a purchase code. (c) Dillo Climb, all rights reserved. */
+window.DC_LOCK={"salt":"Hri17jHa+BfPGrd1GybJXw==","iter":100000,"keys":[{"iv":"LSH17XIvwhv3Nsou","ct":"ETw6GB3Nhp2xTmnOM9IC+hLAtmlDyimBPimDPiLAerHccS92Tdwvx9WT0AAaH2u9"},{"iv":"aW/BFLQEpAUNq7e5","ct":"oOpc2q87HaydjDpfNva5eCmrV1UsCuk+SXGdQmKv/XgUIRSxweyEnro3u2kSOAIT"}],"data":{"iv":"X7/W3/Q46CepmQvA","ct":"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"}};
