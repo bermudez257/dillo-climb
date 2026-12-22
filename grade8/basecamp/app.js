@@ -129,7 +129,7 @@
     var m = el('p', { 'class': S.msgCls || 'muted', role: 'status' }, S.msg || ''); c.appendChild(m);
     if (SERVER && !PREVIEW) { // v10: students without an ID sign themselves up first
       var jq = new URLSearchParams({ s: SERVER }); if (S.lang === 'es') jq.set('lang', 'es');
-      c.appendChild(el('p', { 'class': 'muted' }, (S.lang === 'es' ? '¿Todavía no tienes número Dillo? ' : 'No Dillo ID yet? ') + '<a href="../join/?' + jq.toString() + '">' + (S.lang === 'es' ? 'Inscríbete aquí' : 'Sign up here') + '</a>'));
+      c.appendChild(el('p', { 'class': 'muted' }, (S.lang === 'es' ? '¿Todavía no tienes número Dillo? ' : 'No Dillo ID yet? ') + '<a href="../join/?' + jq.toString() + location.hash.replace(/[^#=\w.-]/g, '') + '">' + (S.lang === 'es' ? 'Inscríbete aquí' : 'Sign up here') + '</a>'));
     }
     function begin() {
       var v = PREVIEW ? '0' : inp.value.trim();
