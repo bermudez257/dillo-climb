@@ -33,11 +33,13 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function t(k) { return T[lang][k]; }
   function occupant(slot) { for (var k in S.at) if (S.at[k] === slot) return +k; return null; }
+  function tx(c) { return lang === 'es' && c.h_es ? c.h_es : c.h; }   // Spanish card text when the card has words
+  function nt(k, i) { var a = lang === 'es' && D[k + '_es'] || D[k]; return a[i] || ''; }
   function fs(c) { return 'font-size:' + c.fs + 'px'; }
 
   function tanCard(id) {
     var c = TAN[id], ok = S.ok[id];
-    return '<div class="c tan' + (ok ? ' ok' : '') + (sel === id ? ' sel' : '') + '" data-tan="' + id + '" tabindex="' + (ok ? -1 : 0) + '" role="button" aria-pressed="' + (sel === id) + '" style="' + fs(c) + '"><span class="lab">' + t('lab') + '</span><div>' + c.h + '</div></div>';
+    return '<div class="c tan' + (ok ? ' ok' : '') + (sel === id ? ' sel' : '') + '" data-tan="' + id + '" tabindex="' + (ok ? -1 : 0) + '" role="button" aria-pressed="' + (sel === id) + '" style="' + fs(c) + '"><span class="lab">' + t('lab') + '</span><div>' + tx(c) + '</div></div>';
   }
   function slot(name, label) {
     var o = occupant(name);
@@ -50,7 +52,7 @@
     var title = lang === 'es' ? D.title_es : D.title;
     var h = '<h1>' + title + '</h1><div class="dir">' + D.dir_en + '<span class="es">' + D.dir_es + '</span></div>';
     h += '<div class="layout"><section aria-label="' + t('blue') + '"><h2>' + t('blue') + '</h2><div class="pairs">';
-    D.blue.forEach(function (b, i) { h += '<div class="pair"><div class="c blue" style="' + fs(b) + '"><span class="lab">' + t('lab') + '</span><div>' + b.h + '</div></div>' + slot('b' + i, t('drop')) + '</div>'; });
+    D.blue.forEach(function (b, i) { h += '<div class="pair"><div class="c blue" style="' + fs(b) + '"><span class="lab">' + t('lab') + '</span><div>' + tx(b) + '</div></div>' + slot('b' + i, t('drop')) + '</div>'; });
     h += '</div><div class="bar"><button class="btn pri" id="chk"' + (S.done ? ' disabled' : '') + '>' + t('check') + '</button><button class="btn" id="rst">' + t('reset') + '</button><span class="msg" id="msg" role="status"></span></div><div id="hint"></div><div id="done"></div></section>';
     h += '<aside class="side"><h2>' + t('tray') + '</h2><p class="small">' + t('trayNote') + '</p><div class="tray" data-slot="tray" tabindex="-1">';
     var left = S.order.filter(function (id) { return S.at[id] === undefined; });
@@ -90,8 +92,8 @@
   function showDone() {
     var h = '<div class="done"><div class="hd"><img src="../../assets/img/cumbre-celebrating.png" alt="Cumbre celebrating"><div><h2>' + t('doneT') + '</h2><p>' + t('doneS')(S.checks) + '</p><p><b>' + t('next') + '</b></p></div></div>';
     h += '<h2 style="margin-top:12px">' + t('review') + '</h2><table class="rev"><tr><th>' + t('card') + '</th><th>' + t('match') + '</th><th>' + t('why') + '</th></tr>';
-    D.blue.forEach(function (b, i) { h += '<tr><td class="mini">' + b.h + '</td><td class="mini">' + D.tan[i].h + '</td><td>' + (D.how[i] || '') + '</td></tr>'; });
-    D.traps.forEach(function (c, i) { h += '<tr><td>' + t('trapRow') + '</td><td class="mini">' + c.h + '</td><td>' + (D.trap_how[i] || '') + '</td></tr>'; });
+    D.blue.forEach(function (b, i) { h += '<tr><td class="mini">' + tx(b) + '</td><td class="mini">' + tx(D.tan[i]) + '</td><td>' + nt('how', i) + '</td></tr>'; });
+    D.traps.forEach(function (c, i) { h += '<tr><td>' + t('trapRow') + '</td><td class="mini">' + tx(c) + '</td><td>' + nt('trap_how', i) + '</td></tr>'; });
     h += '</table><div class="bar"><button class="btn" id="again">' + t('again') + '</button></div></div>';
     document.getElementById('done').innerHTML = h;
   }
